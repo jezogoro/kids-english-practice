@@ -16,6 +16,10 @@
   header{background:linear-gradient(120deg,var(--pri),var(--pri2));color:#fff;padding:18px 20px 0}
   header h1{margin:0 0 4px;font-size:24px}
   header p{margin:0 0 14px;opacity:.9;font-size:15px}
+  .topbar{display:flex;justify-content:space-between;margin-bottom:8px}
+  .tb{background:rgba(255,255,255,.28);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer}
+  .topbar .tb.hidden{display:none}
+  #reloadBtn{margin-left:auto}
   .speed{margin:0 0 12px;font-size:15px}.speed select{font-size:16px;padding:4px 8px;border-radius:8px;border:0}
   nav{display:flex;gap:6px;flex-wrap:wrap}
   nav button{border:0;background:rgba(255,255,255,.25);color:#fff;font-size:17px;padding:10px 16px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:600}
@@ -72,6 +76,7 @@
 </head>
 <body>
 <header>
+  <div class="topbar"><a id="homeLink" class="tb hidden" href="../index.html">← 回目錄</a><button id="reloadBtn" class="tb">🔄 更新</button></div>
   <h1>🎤 四年級 第二次口說練習</h1>
   <p>👆 點任何英文單字就會唸給你聽。考試時間：朗讀 15 秒 · 天氣播報 60 秒 · 問答 15 秒（練習時可以先用較長時間）</p>
   <div class="speed">時間：<select id="tmode"><option value="2">練習模式（時間加倍）</option><option value="3">慢慢來（時間三倍）</option><option value="1">考試模式</option></select>　示範語速：<select id="speed"><option value="0.75">正常</option><option value="0.6">慢</option><option value="0.48">很慢</option><option value="0.38">超慢</option></select></div>
@@ -505,6 +510,13 @@ const qaSess=makeSession({seconds:15,timerEl:document.getElementById('qaTimer'),
 }});
 document.getElementById('qaRec').onclick=()=>{ document.getElementById('qaResult').innerHTML=''; qaSess.begin(); };
 newQ();
+
+/* ========== 回目錄 / 更新 ========== */
+if(/github\.io$/.test(location.hostname)) document.getElementById('homeLink').classList.remove('hidden');
+document.getElementById('reloadBtn').onclick=()=>{
+  if(/^https?:$/.test(location.protocol) && /github\.io$/.test(location.hostname)) location.replace(location.pathname+'?v='+Date.now()+location.hash);
+  else location.reload();
+};
 
 /* ========== 點單字發音 ========== */
 function wordAt(e){
