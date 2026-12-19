@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四年級 第二次口說練習</title>
+<meta name="claude:search" content="An English speaking practice page for a fourth grader. The child listens to model reading, reads short paragraphs aloud, gives a timed weather report for four cities, and answers simple questions about where things are, with speech checked word by word. Bright orange tabs, timers and star scores.">
+<style>
+  :root{
+    --bg:#fff8ef; --card:#ffffff; --ink:#2b2b2b; --muted:#7a7266;
+    --pri:#ff7a45; --pri2:#ffb36b; --ok:#2e9e5b; --bad:#d9443a; --blue:#3a7bd5;
+    --line:#f0e4d3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px}
+  header{background:linear-gradient(120deg,var(--pri),var(--pri2));color:#fff;padding:18px 20px 0}
+  header h1{margin:0 0 4px;font-size:24px}
+  header p{margin:0 0 14px;opacity:.9;font-size:15px}
+  .speed{margin:0 0 12px;font-size:15px}.speed select{font-size:16px;padding:4px 8px;border-radius:8px;border:0}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  nav button{border:0;background:rgba(255,255,255,.25);color:#fff;font-size:17px;padding:10px 16px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:600}
+  nav button.on{background:var(--bg);color:var(--pri)}
+  main{max-width:900px;margin:0 auto;padding:18px}
+  .card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(120,80,30,.08);border:1px solid var(--line)}
+  .hint{color:var(--muted);font-size:15px;margin:4px 0 10px}
+  .btn{border:0;border-radius:12px;padding:10px 16px;font-size:17px;cursor:pointer;font-weight:600;margin:4px 6px 4px 0;display:inline-flex;align-items:center;gap:6px}
+  .btn.listen{background:#e7f0fd;color:var(--blue)}
+  .btn.rec{background:var(--pri);color:#fff}
+  .btn.rec.live{background:var(--bad);animation:pulse 1s infinite}
+  .btn.play{background:#eaf6ee;color:var(--ok)}
+  .btn.ghost{background:#f3ede4;color:var(--ink)}
+  .btn:disabled{opacity:.4;cursor:default}
+  @keyframes pulse{50%{opacity:.6}}
+  .lines{font-size:24px;line-height:1.7;margin:8px 0}
+  .lines .w{padding:0 2px;border-radius:4px}
+  .w.hit{background:#d6f2df;color:#1d6b3d}
+  .w.miss{background:#fde0dd;color:#a52a22}
+  .timer{font-size:22px;font-weight:700;color:var(--pri);min-width:70px;display:inline-block}
+  .timer.over{color:var(--bad)}
+  .result{margin-top:10px;font-size:16px}
+  .result .heard{color:var(--muted)}
+  .stars{font-size:22px}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}
+  .seg{display:inline-flex;background:#f3ede4;border-radius:12px;padding:4px;margin:4px 0 10px;flex-wrap:wrap}
+  .seg button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-size:16px;cursor:pointer}
+  .seg button.on{background:#fff;color:var(--pri);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+  .wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0}
+  .wxc{border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;background:#fffdf9}
+  .wxc.sel{border-color:var(--pri);background:#fff3ea}
+  .wxc b{font-size:20px}
+  .wxc .ic{font-size:34px;float:right}
+  .wxc .d{font-size:15px;color:var(--muted);line-height:1.5}
+  .script{font-size:21px;line-height:1.9}
+  .blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--pri);text-align:center;color:transparent;cursor:pointer;margin:0 2px}
+  .blank.show{color:var(--pri);font-weight:700}
+  input.name{font-size:18px;padding:6px 10px;border-radius:8px;border:1px solid #ddd;width:150px}
+  .scene{width:100%;max-width:560px;display:block;margin:6px auto;background:#fffdf9;border-radius:12px;border:1px solid var(--line)}
+  .qa-q{font-size:26px;font-weight:700;margin:6px 0}
+  .qa-a{font-size:22px;color:var(--ok);min-height:32px}
+  .opt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+  .opt button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:17px;cursor:pointer}
+  .opt button.right{border-color:var(--ok);background:#eaf6ee}
+  .opt button.wrong{border-color:var(--bad);background:#fdecea}
+  .warn{background:#fff4d6;border:1px solid #f3d27a;border-radius:12px;padding:10px 14px;font-size:15px;margin-bottom:14px}
+  .tag{display:inline-block;background:#f3ede4;border-radius:999px;padding:2px 10px;font-size:14px;color:var(--muted);margin-left:6px}
+  .hidden{display:none}
+  table.score{border-collapse:collapse;width:100%;font-size:16px}
+  table.score td,table.score th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎤 四年級 第二次口說練習</h1>
+  <p>朗讀 15 秒 · 天氣播報 60 秒 · 問答 15 秒（全部合計最多 1 分 30 秒）</p>
+  <div class="speed">示範語速：<select id="speed"><option value="0.75">正常</option><option value="0.6">慢</option><option value="0.48">很慢</option><option value="0.38">超慢</option></select></div>
+  <nav id="tabs">
+    <button data-t="p1" class="on">① 朗讀</button>
+    <button data-t="p2">② 天氣播報</button>
+    <button data-t="p3">③ 問答</button>
+    <button data-t="rec">⭐ 練習紀錄</button>
+  </nav>
+</header>
+<main>
+  <div id="srWarn" class="warn hidden">這裡不能用語音辨識，所以不會自動對答案。還是可以 🔊 聽示範、自己唸，再按 👀 看答案。建議用 Mac 的 Claude App 或 Chrome 開啟線上版。</div>
+
+  <!-- PART 1 -->
+  <section id="p1">
+    <div class="card">
+      <b>怎麼練：</b>
+      <div class="hint">1. 按 🔊 聽老師唸　2. 按 🎤 開始，在 15 秒內唸完整段（三行都要唸）　3. 綠色＝唸對，紅色＝再練一次。考試時老師會指定其中一段。</div>
+    </div>
+    <div class="pgrid" id="p1list"></div>
+  </section>
+
+  <!-- PART 2 -->
+  <section id="p2" class="hidden">
+    <div class="card">
+      <b>怎麼練：</b>
+      <div class="hint">考試要在 60 秒內報至少 3 個地點。先用「看全文」熟悉，再換「挖空」，最後「只看天氣卡」就能上場！</div>
+      你的英文名字：<input class="name" id="kidName" placeholder="Your name">
+      <div class="seg" id="lvl">
+        <button data-l="1" class="on">看全文</button>
+        <button data-l="2">挖空（點空格可偷看）</button>
+        <button data-l="3">只看天氣卡</button>
+      </div>
+      <div class="wx" id="wxCards"></div>
+      <div class="hint">點天氣卡可以選要報哪些地點（至少 3 個，已選 <b id="selCount">4</b> 個）。</div>
+    </div>
+    <div class="card">
+      <div id="p2script" class="script"></div>
+      <div style="margin-top:12px">
+        <button class="btn listen" id="p2listen">🔊 聽示範</button>
+        <button class="btn rec" id="p2rec">🎤 開始播報（60 秒）</button>
+        <span class="timer" id="p2timer"></span>
+        <button class="btn play hidden" id="p2play">▶️ 聽我自己</button>
+      </div>
+      <div class="result" id="p2result"></div>
+    </div>
+  </section>
+
+  <!-- PART 3 -->
+  <section id="p3" class="hidden">
+    <div class="card">
+      <div class="seg" id="qaMode">
+        <button data-m="A" class="on">(A) Is it your …?</button>
+        <button data-m="B">(B) Where is the …?</button>
+      </div>
+      <div class="hint" id="qaHint"></div>
+      <div id="qaA">
+        <div class="qa-q" id="qaAq"></div>
+        <div class="hint">拿出自己的鉛筆盒，看看手上的東西是不是它？回答 <b>Yes, it is.</b> 或 <b>No, it's not.</b></div>
+      </div>
+      <div id="qaB" class="hidden">
+        <svg class="scene" id="scene" viewBox="0 0 560 300"></svg>
+        <div class="qa-q" id="qaBq"></div>
+        <div class="hint">看圖回答：It's <b>in / on / under</b> the <b>box / chair / desk / bed</b>.</div>
+        <div class="opt" id="optPrep"></div>
+        <div class="opt" id="optPlace"></div>
+      </div>
+      <div>
+        <button class="btn listen" id="qaListen">🔊 聽問題</button>
+        <button class="btn rec" id="qaRec">🎤 回答（15 秒）</button>
+        <span class="timer" id="qaTimer"></span>
+        <button class="btn play hidden" id="qaPlay">▶️ 聽我自己</button>
+        <button class="btn ghost" id="qaNext">➡️ 下一題</button>
+        <button class="btn ghost" id="qaShow">👀 看答案</button>
+      </div>
+      <div class="qa-a" id="qaAns"></div>
+      <div class="result" id="qaResult"></div>
+    </div>
+  </section>
+
+  <!-- RECORD -->
+  <section id="rec" class="hidden">
+    <div class="card">
+      <b>練習紀錄</b>（存在這台電腦的瀏覽器裡）
+      <table class="score" id="recTable"></table>
+      <button class="btn ghost" id="recClear" style="margin-top:10px">清除紀錄</button>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ========== 教材內容（只用試卷上的內容） ========== */
+const READ = [
+  ["I see Ted.","I see Ted and Eve.","I see Ted and Eve at the sea."],
+  ["Tim can ride.","Tim can ride a bike.","Tim can ride a bike to the pine."],
+  ["Hop over the cone.","Hop over the cone and the hole.","Hop over the cone and the hole with a bone."],
+  ["A duck sings a tune.","A duck sings a tune on the cube.","A duck sings a tune on the cube for the duke."]
+];
+const CITIES = [
+  {id:"Taipei",  ic:"🌧️", w:["rainy","cold"],   lo:11, hi:14, rain:85},
+  {id:"Taichung",ic:"☁️", w:["cloudy","warm"],  lo:20, hi:24, rain:20},
+  {id:"Tainan",  ic:"☀️", w:["sunny","hot"],    lo:29, hi:33, rain:0},
+  {id:"Yilan",   ic:"🌬️", w:["windy","cool"],   lo:13, hi:16, rain:30},
+];
+const ITEMS = ["book","eraser","marker","pen","pencil","ruler"];
+const PREPS = ["in","on","under"];
+const PLACES = ["box","chair","desk","bed"];
+
+/* ========== 共用：語音 ========== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let voice=null;
+function pickVoice(){
+  const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));
+  voice = vs.find(v=>/Samantha/.test(v.name)) || vs.find(v=>/Google US/.test(v.name)) || vs[0] || null;
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+let SPEED=0.6;
+try{ SPEED=+(localStorage.getItem('kidEng_speed')||0.6); }catch(_){}
+const spSel=document.getElementById('speed'); spSel.value=String(SPEED); if(!spSel.value){spSel.value='0.6';SPEED=0.6;}
+spSel.onchange=()=>{ SPEED=+spSel.value; try{localStorage.setItem('kidEng_speed',spSel.value)}catch(_){} };
+function speak(text, mult=1){
+  if(!('speechSynthesis' in window)) return;
+  const rate=Math.max(0.3,SPEED*mult);
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=rate; if(voice) u.voice=voice;
+  speechSynthesis.speak(u);
+}
+
+const NUMW={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+function norm(s){
+  s=s.toLowerCase().replace(/%/g," percent").replace(/[’']/g,"'")
+     .replace(/\bit's\b/g,"it is").replace(/\bthat's\b/g,"that is").replace(/\bi'm\b/g,"i am")
+     .replace(/\blet's\b/g,"let us").replace(/\bisn't\b/g,"is not")
+     .replace(/[^a-z0-9' ]+/g," ");
+  let ws=s.split(/\s+/).filter(Boolean), out=[];
+  for(let i=0;i<ws.length;i++){
+    const w=ws[i];
+    if(w in NUMW){
+      let n=NUMW[w];
+      if(n>=20 && n%10===0 && ws[i+1] in NUMW && NUMW[ws[i+1]]<10){ n+=NUMW[ws[++i]]; }
+      out.push(String(n));
+    } else out.push(w);
+  }
+  return out;
+}
+/* 依序比對目標字（容許多唸/少唸），回傳每個目標字是否命中 */
+function matchWords(target, heard){
+  const t=norm(target), h=norm(heard);
+  const m=t.length, n=h.length, dp=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)
+    dp[i][j]= t[i]===h[j] ? dp[i+1][j+1]+1 : Math.max(dp[i+1][j],dp[i][j+1]);
+  const hit=new Array(m).fill(false); let i=0,j=0;
+  while(i<m&&j<n){ if(t[i]===h[j]){hit[i]=true;i++;j++;} else if(dp[i+1][j]>=dp[i][j+1]) i++; else j++; }
+  return {words:t, hit, ratio: m? hit.filter(Boolean).length/m : 0};
+}
+
+/* 語音輸入：優先用 Claude 聽寫（線上版），否則用瀏覽器語音辨識＋錄音 */
+let dict=null, curSess=null;
+const ERR={
+  not_granted:'⚠️ 麥克風沒開放：請在頁面的權限選單允許「聽寫」後再按一次',
+  dismissed:'請再按一次 🎤，跳出詢問時按「允許」',
+  unavailable:'⚠️ 這裡不能用語音辨識，請用 Mac 的 Claude App 或 Chrome 開啟線上版',
+  rate_limited:'稍等幾秒再試一次',
+  'not-allowed':'⚠️ 語音辨識被拒絕（直接開檔案時瀏覽器會擋），請改用線上版',
+  'no-mic':'⚠️ 沒有麥克風權限'
+};
+const errText=c=>ERR[c]||'⚠️ 麥克風或語音服務出錯，請再試一次';
+function updateWarn(){ document.getElementById('srWarn').classList.toggle('hidden', !!(dict||SR)); }
+updateWarn();
+try{
+  if(window.claude && window.claude.use){
+    window.claude.use('dictation').then(d=>{
+      dict=d;
+      if(d){
+        d.onFinal(({text})=>curSess&&curSess.fin(text));
+        d.onPartial(({text})=>curSess&&curSess.part(text));
+        d.onState(({state,reason})=>curSess&&curSess.st(state,reason));
+      }
+      updateWarn();
+    }).catch(()=>{});
+  }
+}catch(_){}
+
+function makeSession({seconds, timerEl, btn, playBtn, onDone}){
+  let running=false, mode='', finalText='', interim='', tId=null, start=0, stopAt=0;
+  let rec=null, mr=null, chunks=[], stream=null;
+  btn.dataset.label=btn.textContent;
+  function resetBtn(){ btn.classList.remove('live'); btn.textContent=btn.dataset.label; }
+  function tick(){
+    const r=Math.ceil(seconds-(Date.now()-start)/1000);
+    timerEl.textContent = r>0 ? r+' 秒' : '時間到';
+    timerEl.classList.toggle('over', r<=5);
+    if(r<=0) stop();
+  }
+  function startClock(){ if(start) return; start=Date.now(); tick(); tId=setInterval(tick,250); }
+  function finish(err){
+    if(!running) return; running=false; clearInterval(tId); resetBtn();
+    if(curSess===self) curSess=null;
+    if(err){ timerEl.textContent=errText(err); timerEl.classList.remove('over'); }
+    if(!start) return;
+    const used=Math.min(seconds,((stopAt||Date.now())-start)/1000);
+    const heard=(finalText+' '+interim).trim();
+    setTimeout(()=>onDone(heard, used), mode==='native'?700:0);
+  }
+  const self={
+    fin:t=>{ finalText+=t; interim=''; },
+    part:t=>{ interim=t; },
+    st:(state,reason)=>{
+      if(state==='listening' && running) startClock();
+      if(state==='idle' && running && reason!=='stopped'){
+        if(!stopAt) stopAt=Date.now();
+        finish(reason==='viewer_stopped'?null:reason);
+      }
+    }
+  };
+  function begin(){
+    if(running){ stop(); return; }
+    try{ speechSynthesis.cancel(); }catch(_){}
+    running=true; finalText=''; interim=''; start=0; stopAt=0;
+    btn.classList.add('live'); btn.textContent='⏹ 停止';
+    playBtn.classList.add('hidden'); timerEl.classList.remove('over');
+    timerEl.textContent='準備中…';
+    if(dict){
+      mode='dict'; curSess=self;
+      dict.start({language:'en'}).catch(e=>{ if(running) finish(e&&e.code); });
+      return;
+    }
+    mode='native'; nativeBegin();
+  }
+  async function nativeBegin(){
+    if(!SR){ startClock(); return; }
+    chunks=[];
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      mr=new MediaRecorder(stream); mr.ondataavailable=e=>chunks.push(e.data);
+      mr.onstop=()=>{ const url=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||'audio/webm'}));
+        playBtn.onclick=()=>new Audio(url).play(); playBtn.classList.remove('hidden');
+        stream.getTracks().forEach(t=>t.stop()); };
+      mr.start();
+    }catch(e){ finish('no-mic'); return; }
+    rec=new SR(); rec.lang='en-US'; rec.continuous=true; rec.interimResults=true;
+    rec.onresult=e=>{ interim=''; for(let k=e.resultIndex;k<e.results.length;k++){
+        if(e.results[k].isFinal) finalText+=' '+e.results[k][0].transcript; else interim+=' '+e.results[k][0].transcript; } };
+    rec.onstart=()=>startClock();
+    rec.onend=()=>{ if(running){ try{rec.start();}catch(_){} } };
+    rec.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ if(mr&&mr.state!=='inactive') mr.stop(); finish('not-allowed'); } };
+    try{ rec.start(); }catch(_){}
+  }
+  function stop(){
+    if(!running) return;
+    if(!stopAt) stopAt=Date.now();
+    clearInterval(tId);
+    if(mode==='dict'){ btn.textContent='整理中…'; dict.stop().then(()=>finish()).catch(()=>finish()); return; }
+    if(mr && mr.state!=='inactive') mr.stop();
+    if(rec){ try{rec.stop();}catch(_){} }
+    finish();
+  }
+  return {begin, stop};
+}
+
+/* 紀錄 */
+const LS='kidEng_g4_oral2';
+function loadRec(){ try{return JSON.parse(localStorage.getItem(LS))||{}}catch(_){return {}} }
+function saveRec(key, score){
+  const r=loadRec(); const o=r[key]||{n:0,best:0,last:null};
+  o.n++; o.best=Math.max(o.best,score); o.last=new Date().toLocaleString('zh-TW'); r[key]=o;
+  try{localStorage.setItem(LS,JSON.stringify(r));}catch(_){}
+}
+function stars(p){ return p>=0.9?'⭐⭐⭐':p>=0.7?'⭐⭐':p>=0.4?'⭐':'💪'; }
+
+/* ========== 分頁 ========== */
+document.getElementById('tabs').onclick=e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ['p1','p2','p3','rec'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.t));
+  if(b.dataset.t==='rec') renderRec();
+};
+
+/* ========== Part 1 朗讀 ========== */
+const p1list=document.getElementById('p1list');
+READ.forEach((lines,i)=>{
+  const text=lines.join(' ');
+  const c=document.createElement('div'); c.className='card';
+  c.innerHTML=`<b>段落 (${i+1})</b><span class="tag">15 秒</span>
+    <div class="lines" id="l${i}">${lines.map(l=>l.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')).join('<br>')}</div>
+    <button class="btn listen">🔊 聽</button><button class="btn ghost">🐢 再慢一點</button>
+    <button class="btn rec">🎤 開始</button><span class="timer"></span>
+    <button class="btn play hidden">▶️ 聽我自己</button>
+    <div class="result"></div>`;
+  const [bL,bS,bR,,]=c.querySelectorAll('button'); const timer=c.querySelector('.timer'), play=c.querySelector('.play'), res=c.querySelector('.result');
+  bL.onclick=()=>speak(text); bS.onclick=()=>speak(text,0.7);
+  const sess=makeSession({seconds:15,timerEl:timer,btn:bR,playBtn:play,onDone:(heard,used)=>{
+    const spans=c.querySelectorAll('.w');
+    if(!SR && !dict){ res.innerHTML=`用時 ${used.toFixed(1)} 秒。按 ▶️ 聽聽看自己唸得清不清楚。`; return; }
+    const m=matchWords(text,heard);
+    spans.forEach((s,k)=>{ s.classList.remove('hit','miss'); s.classList.add(m.hit[k]?'hit':'miss'); });
+    const ok=used<15;
+    res.innerHTML=`<span class="stars">${stars(m.ratio)}</span> 唸對 ${m.hit.filter(Boolean).length}/${m.words.length} 個字，用時 ${used.toFixed(1)} 秒 ${ok?'✅ 有在時間內':'⏰ 要再快一點'}<br><span class="heard">電腦聽到：「${heard||'（沒聽到，請靠近麥克風大聲一點）'}」</span>`;
+    saveRec('朗讀 段落('+(i+1)+')', Math.round(m.ratio*100));
+  }});
+  bR.onclick=()=>{ c.querySelectorAll('.w').forEach(s=>s.classList.remove('hit','miss')); res.innerHTML=''; sess.begin(); };
+  p1list.appendChild(c);
+});
+
+/* ========== Part 2 天氣播報 ========== */
+let level=1, sel=new Set(CITIES.map(c=>c.id));
+const nameIn=document.getElementById('kidName');
+try{nameIn.value=localStorage.getItem(LS+'_name')||'';}catch(_){}
+nameIn.oninput=()=>{ try{localStorage.setItem(LS+'_name',nameIn.value);}catch(_){} renderScript(); };
+function cityLine(c){
+  return [
+    ["In "],[c.id,1],[", it's "],[c.w[0],1],[" and "],[c.w[1],1],[". The temperature is between "],[c.lo,1],[" and "],[c.hi,1],[" degrees Celsius. The chance of rain is "],[c.rain,1],[" percent."]
+  ];
+}
+function plain(parts){ return parts.map(p=>p[0]).join(''); }
+function fullScript(){
+  const nm=nameIn.value.trim()||'___';
+  const body=CITIES.filter(c=>sel.has(c.id)).map(c=>plain(cityLine(c)));
+  return [`Hi! I'm ${nm}. Let's take a look at today's weather.`, ...body, `That's all for today's weather. Have a nice day!`];
+}
+function renderCards(){
+  const box=document.getElementById('wxCards'); box.innerHTML='';
+  CITIES.forEach(c=>{
+    const d=document.createElement('div'); d.className='wxc'+(sel.has(c.id)?' sel':'');
+    d.innerHTML=`<span class="ic">${c.ic}</span><b>${c.id}</b><div class="d">🌡️ ${c.lo}–${c.hi}°C<br>☂️ ${c.rain}%<br>${c.w.join(', ')}</div>`;
+    d.onclick=()=>{ if(sel.has(c.id)){ if(sel.size>3) sel.delete(c.id); } else sel.add(c.id); renderCards(); renderScript(); };
+    box.appendChild(d);
+  });
+  document.getElementById('selCount').textContent=sel.size;
+}
+function renderScript(){
+  const nm=nameIn.value.trim()||'___';
+  const el=document.getElementById('p2script');
+  const cities=CITIES.filter(c=>sel.has(c.id));
+  let html=`Hi! I'm <b>${nm}</b>. Let's take a look at today's weather.<br>`;
+  cities.forEach(c=>{
+    if(level===3){ html+=`<div style="margin:6px 0">${c.ic} <b>${c.id}</b> ……</div>`; return; }
+    html+='<div style="margin:6px 0">'+cityLine(c).map(p=>{
+      if(p[1] && level===2) return `<span class="blank" onclick="this.classList.toggle('show')">${p[0]}</span>`;
+      return p[1]?`<b>${p[0]}</b>`:p[0];
+    }).join('')+'</div>';
+  });
+  html+=`That's all for today's weather. Have a nice day!`;
+  if(level===3) html=`<div class="hint">只看上面的天氣卡，用這個句型自己說：<br>In ___, it's ___ and ___. The temperature is between ___ and ___ degrees Celsius. The chance of rain is ___ percent.</div>`+html;
+  el.innerHTML=html;
+}
+document.getElementById('lvl').onclick=e=>{
+  const b=e.target.closest('button'); if(!b) return; level=+b.dataset.l;
+  document.querySelectorAll('#lvl button').forEach(x=>x.classList.toggle('on',x===b)); renderScript();
+};
+document.getElementById('p2listen').onclick=()=>speak(fullScript().join(' '));
+const p2sess=makeSession({seconds:60,timerEl:document.getElementById('p2timer'),btn:document.getElementById('p2rec'),playBtn:document.getElementById('p2play'),onDone:(heard,used)=>{
+  const res=document.getElementById('p2result');
+  if(!SR && !dict){ res.innerHTML=`用時 ${used.toFixed(0)} 秒。按 ▶️ 聽自己有沒有報完 ${sel.size} 個地點。`; return; }
+  const h=' '+norm(heard).join(' ')+' ';
+  let rows='', done=0, total=0, got=0;
+  CITIES.filter(c=>sel.has(c.id)).forEach(c=>{
+    const keys=[c.id.toLowerCase(),c.w[0],c.w[1],String(c.lo),String(c.hi),String(c.rain)];
+    const ok=keys.map(k=>h.includes(' '+k+' '));
+    const n=ok.filter(Boolean).length; total+=keys.length; got+=n; if(n>=5) done++;
+    rows+=`<tr><td>${c.ic} ${c.id}</td><td>${keys.map((k,i)=>`<span class="w ${ok[i]?'hit':'miss'}">${k}</span>`).join(' ')}</td></tr>`;
+  });
+  const ratio=got/total;
+  res.innerHTML=`<span class="stars">${stars(ratio)}</span> 完整報出 ${done} 個地點（要至少 3 個）${done>=3?'✅':'💪'}，用時 ${used.toFixed(0)} 秒<table class="score">${rows}</table><span class="heard">電腦聽到：「${heard||'（沒聽到）'}」</span>`;
+  saveRec('天氣播報', Math.round(ratio*100));
+}});
+document.getElementById('p2rec').onclick=()=>{ document.getElementById('p2result').innerHTML=''; p2sess.begin(); };
+renderCards(); renderScript();
+
+/* ========== Part 3 問答 ========== */
+let qaMode='A', cur=null;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const ICON={book:'📕',eraser:'🧽',marker:'🖍️',pen:'🖊️',pencil:'✏️',ruler:'📏'};
+function drawScene(q){
+  // 簡單示意圖：box / chair / desk / bed
+  const P={box:{x:30,w:110,top:200,h:70},chair:{x:165,w:90,top:170,h:100},desk:{x:280,w:130,top:150,h:120},bed:{x:420,w:130,top:190,h:80}};
+  let s=`<rect x="0" y="270" width="560" height="30" fill="#f1e2cc"/>`;
+  s+=`<rect x="30" y="200" width="110" height="70" fill="#d9a066" stroke="#8a5a2b" stroke-width="3"/><polygon points="30,200 10,180 120,180 140,200" fill="#e8b77d" stroke="#8a5a2b" stroke-width="3"/><text x="85" y="295" font-size="16" text-anchor="middle">box</text>`;
+  s+=`<rect x="170" y="120" width="12" height="150" fill="#7aa6d6"/><rect x="170" y="200" width="80" height="12" fill="#7aa6d6"/><rect x="238" y="200" width="12" height="70" fill="#7aa6d6"/><text x="210" y="295" font-size="16" text-anchor="middle">chair</text>`;
+  s+=`<rect x="280" y="150" width="130" height="14" fill="#a87b4f"/><rect x="285" y="164" width="10" height="106" fill="#a87b4f"/><rect x="395" y="164" width="10" height="106" fill="#a87b4f"/><text x="345" y="295" font-size="16" text-anchor="middle">desk</text>`;
+  s+=`<rect x="420" y="190" width="130" height="40" fill="#f6c6d0" stroke="#c76b84" stroke-width="3"/><rect x="425" y="175" width="35" height="18" rx="6" fill="#fff" stroke="#c76b84" stroke-width="2"/><rect x="420" y="230" width="10" height="40" fill="#c76b84"/><rect x="540" y="230" width="10" height="40" fill="#c76b84"/><text x="485" y="295" font-size="16" text-anchor="middle">bed</text>`;
+  const p=P[q.place]; let x=p.x+p.w/2, y;
+  if(q.prep==='on') y = q.place==='box'?175: q.place==='chair'?195: q.place==='desk'?145:185;
+  else if(q.prep==='under') y=265;
+  else /* in */ y = q.place==='box'?245: q.place==='bed'?222 : q.place==='desk'?190:235;
+  if(q.prep==='in' && q.place==='box') s+=`<text x="${x}" y="${y}" font-size="34" text-anchor="middle" opacity=".9">${ICON[q.item]}</text><rect x="30" y="250" width="110" height="20" fill="#d9a066"/>`;
+  else s+=`<text x="${x}" y="${y}" font-size="34" text-anchor="middle">${ICON[q.item]}</text>`;
+  document.getElementById('scene').innerHTML=s;
+}
+function newQ(){
+  document.getElementById('qaAns').textContent=''; document.getElementById('qaResult').innerHTML='';
+  if(qaMode==='A'){
+    const item=rnd(ITEMS); cur={q:`Is it your ${item}?`, a:["Yes, it is.","No, it's not."], item};
+    document.getElementById('qaAq').textContent=`${ICON[item]}  ${cur.q}`;
+    document.getElementById('qaHint').textContent='15 秒內聽懂問題並回答。';
+  } else {
+    let q; do{ q={item:rnd(ITEMS),prep:rnd(PREPS),place:rnd(PLACES)}; }while((q.prep==='in' && (q.place==='chair'||q.place==='desk')) || (q.prep==='under' && q.place==='box'));
+    cur={...q, q:`Where is the ${q.item}?`, a:[`It's ${q.prep} the ${q.place}.`]};
+    drawScene(q);
+    document.getElementById('qaBq').textContent=cur.q;
+    document.getElementById('qaHint').textContent='看圖，用 in / on / under 回答。也可以先點下面的按鈕選答案。';
+    const op=document.getElementById('optPrep'), pl=document.getElementById('optPlace');
+    op.innerHTML=PREPS.map(p=>`<button>${p}</button>`).join(''); pl.innerHTML=PLACES.map(p=>`<button>${p}</button>`).join('');
+    op.onclick=e=>{const b=e.target.closest('button'); if(b) b.classList.add(b.textContent===cur.prep?'right':'wrong');};
+    pl.onclick=e=>{const b=e.target.closest('button'); if(b) b.classList.add(b.textContent===cur.place?'right':'wrong');};
+  }
+  setTimeout(()=>speak(cur.q),200);
+}
+document.getElementById('qaMode').onclick=e=>{
+  const b=e.target.closest('button'); if(!b) return; qaMode=b.dataset.m;
+  document.querySelectorAll('#qaMode button').forEach(x=>x.classList.toggle('on',x===b));
+  document.getElementById('qaA').classList.toggle('hidden',qaMode!=='A');
+  document.getElementById('qaB').classList.toggle('hidden',qaMode!=='B'); newQ();
+};
+document.getElementById('qaListen').onclick=()=>speak(cur.q);
+document.getElementById('qaNext').onclick=newQ;
+document.getElementById('qaShow').onclick=()=>{ document.getElementById('qaAns').textContent='✔ '+cur.a.join('  或  '); speak(cur.a[0]); };
+const qaSess=makeSession({seconds:15,timerEl:document.getElementById('qaTimer'),btn:document.getElementById('qaRec'),playBtn:document.getElementById('qaPlay'),onDone:(heard,used)=>{
+  const res=document.getElementById('qaResult');
+  if(!SR && !dict){ res.innerHTML=`用時 ${used.toFixed(1)} 秒。按 👀 看答案對一下。`; return; }
+  const best=Math.max(...cur.a.map(a=>matchWords(a,heard).ratio));
+  const ok=best>=0.99;
+  res.innerHTML=`${ok?'🎉 答對了！':'💪 再試一次，按 👀 看答案'}（用時 ${used.toFixed(1)} 秒）<br><span class="heard">電腦聽到：「${heard||'（沒聽到）'}」</span>`;
+  saveRec('問答 ('+qaMode+')', ok?100:Math.round(best*100));
+}});
+document.getElementById('qaRec').onclick=()=>{ document.getElementById('qaResult').innerHTML=''; qaSess.begin(); };
+newQ();
+
+/* ========== 紀錄頁 ========== */
+function renderRec(){
+  const r=loadRec(), keys=Object.keys(r);
+  document.getElementById('recTable').innerHTML = keys.length
+    ? '<tr><th>項目</th><th>練習次數</th><th>最佳</th><th>最後練習</th></tr>'+keys.map(k=>`<tr><td>${k}</td><td>${r[k].n}</td><td>${stars(r[k].best/100)} ${r[k].best}%</td><td>${r[k].last}</td></tr>`).join('')
+    : '<tr><td>還沒有紀錄，快去練習吧！</td></tr>';
+}
+document.getElementById('recClear').onclick=()=>{ try{localStorage.removeItem(LS);}catch(_){} renderRec(); };
+</script>
+</body>
+</html>
