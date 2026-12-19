@@ -71,8 +71,8 @@
 <body>
 <header>
   <h1>🎤 四年級 第二次口說練習</h1>
-  <p>朗讀 15 秒 · 天氣播報 60 秒 · 問答 15 秒（全部合計最多 1 分 30 秒）</p>
-  <div class="speed">示範語速：<select id="speed"><option value="0.75">正常</option><option value="0.6">慢</option><option value="0.48">很慢</option><option value="0.38">超慢</option></select></div>
+  <p>考試時間：朗讀 15 秒 · 天氣播報 60 秒 · 問答 15 秒（練習時可以先用較長時間）</p>
+  <div class="speed">時間：<select id="tmode"><option value="2">練習模式（時間加倍）</option><option value="3">慢慢來（時間三倍）</option><option value="1">考試模式</option></select>　示範語速：<select id="speed"><option value="0.75">正常</option><option value="0.6">慢</option><option value="0.48">很慢</option><option value="0.38">超慢</option></select></div>
   <nav id="tabs">
     <button data-t="p1" class="on">① 朗讀</button>
     <button data-t="p2">② 天氣播報</button>
@@ -110,7 +110,7 @@
       <div id="p2script" class="script"></div>
       <div style="margin-top:12px">
         <button class="btn listen" id="p2listen">🔊 聽示範</button>
-        <button class="btn rec" id="p2rec">🎤 開始播報（60 秒）</button>
+        <button class="btn rec" id="p2rec">🎤 開始播報</button>
         <span class="timer" id="p2timer"></span>
         <button class="btn play hidden" id="p2play">▶️ 聽我自己</button>
       </div>
@@ -139,7 +139,7 @@
       </div>
       <div>
         <button class="btn listen" id="qaListen">🔊 聽問題</button>
-        <button class="btn rec" id="qaRec">🎤 回答（15 秒）</button>
+        <button class="btn rec" id="qaRec">🎤 回答</button>
         <span class="timer" id="qaTimer"></span>
         <button class="btn play hidden" id="qaPlay">▶️ 聽我自己</button>
         <button class="btn ghost" id="qaNext">➡️ 下一題</button>
@@ -254,7 +254,12 @@ try{
   }
 }catch(_){}
 
-function makeSession({seconds, timerEl, btn, playBtn, onDone}){
+let TM=2;
+try{ TM=+(localStorage.getItem('kidEng_tmode')||2); }catch(_){}
+const tmSel=document.getElementById('tmode'); tmSel.value=String(TM); if(!tmSel.value){tmSel.value='2';TM=2;}
+tmSel.onchange=()=>{ TM=+tmSel.value; try{localStorage.setItem('kidEng_tmode',tmSel.value)}catch(_){} };
+function makeSession({seconds:base, timerEl, btn, playBtn, onDone}){
+  let seconds=base;
   let running=false, mode='', finalText='', interim='', tId=null, start=0, stopAt=0;
   let rec=null, mr=null, chunks=[], stream=null;
   btn.dataset.label=btn.textContent;
@@ -289,7 +294,7 @@ function makeSession({seconds, timerEl, btn, playBtn, onDone}){
   function begin(){
     if(running){ stop(); return; }
     try{ speechSynthesis.cancel(); }catch(_){}
-    running=true; finalText=''; interim=''; start=0; stopAt=0;
+    seconds=base*TM; running=true; finalText=''; interim=''; start=0; stopAt=0;
     btn.classList.add('live'); btn.textContent='⏹ 停止';
     playBtn.classList.add('hidden'); timerEl.classList.remove('over');
     timerEl.textContent='準備中…';
@@ -354,7 +359,7 @@ const p1list=document.getElementById('p1list');
 READ.forEach((lines,i)=>{
   const text=lines.join(' ');
   const c=document.createElement('div'); c.className='card';
-  c.innerHTML=`<b>段落 (${i+1})</b><span class="tag">15 秒</span>
+  c.innerHTML=`<b>段落 (${i+1})</b><span class="tag">考試 15 秒</span>
     <div class="lines" id="l${i}">${lines.map(l=>l.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')).join('<br>')}</div>
     <button class="btn listen">🔊 聽</button><button class="btn ghost">🐢 再慢一點</button>
     <button class="btn rec">🎤 開始</button><span class="timer"></span>
@@ -367,8 +372,8 @@ READ.forEach((lines,i)=>{
     if(!SR && !dict){ res.innerHTML=`用時 ${used.toFixed(1)} 秒。按 ▶️ 聽聽看自己唸得清不清楚。`; return; }
     const m=matchWords(text,heard);
     spans.forEach((s,k)=>{ s.classList.remove('hit','miss'); s.classList.add(m.hit[k]?'hit':'miss'); });
-    const ok=used<15;
-    res.innerHTML=`<span class="stars">${stars(m.ratio)}</span> 唸對 ${m.hit.filter(Boolean).length}/${m.words.length} 個字，用時 ${used.toFixed(1)} 秒 ${ok?'✅ 有在時間內':'⏰ 要再快一點'}<br><span class="heard">電腦聽到：「${heard||'（沒聽到，請靠近麥克風大聲一點）'}」</span>`;
+    const ok=used<=15;
+    res.innerHTML=`<span class="stars">${stars(m.ratio)}</span> 唸對 ${m.hit.filter(Boolean).length}/${m.words.length} 個字，用時 ${used.toFixed(1)} 秒 ${ok?'✅ 考試時間 15 秒內':'⏰ 練習很好！考試要在 15 秒內唸完'}<br><span class="heard">電腦聽到：「${heard||'（沒聽到，請靠近麥克風大聲一點）'}」</span>`;
     saveRec('朗讀 段落('+(i+1)+')', Math.round(m.ratio*100));
   }});
   bR.onclick=()=>{ c.querySelectorAll('.w').forEach(s=>s.classList.remove('hit','miss')); res.innerHTML=''; sess.begin(); };
@@ -434,7 +439,7 @@ const p2sess=makeSession({seconds:60,timerEl:document.getElementById('p2timer'),
     rows+=`<tr><td>${c.ic} ${c.id}</td><td>${keys.map((k,i)=>`<span class="w ${ok[i]?'hit':'miss'}">${k}</span>`).join(' ')}</td></tr>`;
   });
   const ratio=got/total;
-  res.innerHTML=`<span class="stars">${stars(ratio)}</span> 完整報出 ${done} 個地點（要至少 3 個）${done>=3?'✅':'💪'}，用時 ${used.toFixed(0)} 秒<table class="score">${rows}</table><span class="heard">電腦聽到：「${heard||'（沒聽到）'}」</span>`;
+  res.innerHTML=`<span class="stars">${stars(ratio)}</span> 完整報出 ${done} 個地點（要至少 3 個）${done>=3?'✅':'💪'}，用時 ${used.toFixed(0)} 秒${used>60?"（考試要在 60 秒內）":""}<table class="score">${rows}</table><span class="heard">電腦聽到：「${heard||'（沒聽到）'}」</span>`;
   saveRec('天氣播報', Math.round(ratio*100));
 }});
 document.getElementById('p2rec').onclick=()=>{ document.getElementById('p2result').innerHTML=''; p2sess.begin(); };
@@ -465,7 +470,7 @@ function newQ(){
   if(qaMode==='A'){
     const item=rnd(ITEMS); cur={q:`Is it your ${item}?`, a:["Yes, it is.","No, it's not."], item};
     document.getElementById('qaAq').textContent=`${ICON[item]}  ${cur.q}`;
-    document.getElementById('qaHint').textContent='15 秒內聽懂問題並回答。';
+    document.getElementById('qaHint').textContent='聽懂問題並回答（考試要在 15 秒內）。';
   } else {
     let q; do{ q={item:rnd(ITEMS),prep:rnd(PREPS),place:rnd(PLACES)}; }while((q.prep==='in' && (q.place==='chair'||q.place==='desk')) || (q.prep==='under' && q.place==='box'));
     cur={...q, q:`Where is the ${q.item}?`, a:[`It's ${q.prep} the ${q.place}.`]};
