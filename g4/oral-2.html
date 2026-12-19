@@ -378,7 +378,7 @@ READ.forEach((lines,i)=>{
 /* ========== Part 2 天氣播報 ========== */
 let level=1, sel=new Set(CITIES.map(c=>c.id));
 const nameIn=document.getElementById('kidName');
-try{nameIn.value=localStorage.getItem(LS+'_name')||'';}catch(_){}
+nameIn.value='Stacy'; try{nameIn.value=localStorage.getItem(LS+'_name')||'Stacy';}catch(_){}
 nameIn.oninput=()=>{ try{localStorage.setItem(LS+'_name',nameIn.value);}catch(_){} renderScript(); };
 function cityLine(c){
   return [
