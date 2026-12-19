@@ -23,4 +23,25 @@ p.empty{color:#7a7266}
 const v=Date.now();
 document.getElementById('rb').onclick=()=>location.replace(location.pathname+'?v='+v);
 document.querySelectorAll('a.card').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.href=a.getAttribute('href')+'?v='+Date.now();}));
-</script></body></html>
+</script><div id="ptr" style="position:fixed;top:0;left:0;right:0;text-align:center;font:600 15px -apple-system,sans-serif;color:#ff7a45;background:#fff8ef;padding:10px 0;transform:translateY(-100%);transition:transform .15s;z-index:99;pointer-events:none">⬇️ 往下拉更新</div>
+<script>
+{
+  const ptr=document.getElementById('ptr'); let y0=null, d=0; const TH=90;
+  const doReload=()=>{ if(/github\.io$/.test(location.hostname)) location.replace(location.pathname+'?v='+Date.now()+location.hash); else location.reload(); };
+  addEventListener('touchstart',e=>{ y0=(window.scrollY<=0 && e.touches.length===1)?e.touches[0].clientY:null; d=0; },{passive:true});
+  addEventListener('touchmove',e=>{
+    if(y0===null) return; d=e.touches[0].clientY-y0;
+    if(d<=0){ ptr.style.transform='translateY(-100%)'; return; }
+    ptr.style.transition='none';
+    ptr.style.transform='translateY('+(Math.min(d,TH)-TH)/TH*100+'%)';
+    ptr.textContent = d>=TH ? '🔄 放開就更新' : '⬇️ 往下拉更新';
+  },{passive:true});
+  addEventListener('touchend',()=>{
+    ptr.style.transition='transform .15s';
+    if(y0!==null && d>=TH){ ptr.style.transform='translateY(0)'; ptr.textContent='🔄 更新中…'; doReload(); }
+    else ptr.style.transform='translateY(-100%)';
+    y0=null; d=0;
+  });
+}
+</script>
+</body></html>
