@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二年級 每課單字與句型</title>
+<style>
+:root{--bg:#fff8ef;--card:#fff;--ink:#2b2b2b;--muted:#6f675c;--pri:#d9541e;--pri2:#ff9d57;--ok:#237a47;--bad:#c4362d;--blue:#2c68bb;--line:#f0e4d3}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;touch-action:manipulation}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+header{background:linear-gradient(120deg,var(--pri),#f0803c);color:#fff;padding:16px 20px 0}
+header h1{margin:0 0 6px;font-size:24px}
+.topbar{display:flex;gap:8px;margin-bottom:10px;align-items:center;flex-wrap:wrap}
+.tb{background:rgba(255,255,255,.24);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:16px;font-weight:600;text-decoration:none}
+.speed{margin-left:auto;font-size:15px}.speed select{color:#2b2b2b;background:#fff;padding:6px 8px;border-radius:8px;border:0;font-size:16px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:0;background:rgba(255,255,255,.22);color:#fff;font-size:17px;padding:11px 15px;border-radius:12px 12px 0 0;font-weight:600}
+nav button.on{background:var(--bg);color:var(--pri)}
+main{max-width:900px;margin:0 auto;padding:18px}
+h2{font-size:20px;margin:6px 0 10px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:16px;border:1px solid var(--line)}
+.hint{color:var(--muted);font-size:16px;margin:4px 0 10px;line-height:1.5}
+.hidden{display:none!important}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-size:18px;font-weight:600;margin:4px 6px 4px 0;background:#f3ede4}
+.btn.pri{background:var(--pri);color:#fff}.btn.listen{background:#e7f0fd;color:var(--blue)}
+.btn.rec{background:var(--pri);color:#fff}.btn.rec.live{background:var(--bad)}
+.btn:disabled{opacity:.4;cursor:default}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.les{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.les .e{font-size:36px}.les b{display:block;font-size:19px}.les span span{font-size:15px;color:var(--muted)}
+.wc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.pic{font-size:52px;line-height:64px;height:64px;white-space:nowrap;display:block}
+.pic svg{height:60px;width:76px;vertical-align:middle}
+.pic.num{font-weight:800;color:var(--blue)}
+.wc .en{font-size:25px;font-weight:700}
+.wc .zh{color:var(--muted);font-size:17px;min-height:26px}
+.wc .st{font-size:18px;border-top:1px solid var(--line);margin-top:8px;padding-top:8px;line-height:1.5}
+.wc .st .zh{font-size:15px}
+.hidezh .zh{visibility:hidden}
+.wc .btn{padding:9px 14px;margin:6px 3px 0}
+.en span.w{cursor:pointer;border-radius:5px;padding:0 1px}
+.w.say{background:#ffe08a}.w.hit{background:#d6f2df;color:#1d6b3d}.w.miss{background:#fde0dd;color:#a52a22}
+.pt{font-size:26px;font-weight:700;line-height:1.5}.pt u{color:var(--pri);text-underline-offset:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{border:2px solid var(--line);background:#fffdf9;border-radius:12px;padding:10px 14px;font-size:18px}
+.chips button.on{border-color:var(--pri);background:#fff0e6;font-weight:700}
+.bar{height:10px;background:#f3ede4;border-radius:9px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:var(--pri2)}
+.q{text-align:center}.q .big{font-size:30px;font-weight:700;margin:8px 0;line-height:1.5}
+.q .pic{font-size:78px;height:96px;line-height:96px}.q .pic svg{height:90px;width:114px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.opts button{border:2px solid var(--line);background:#fffdf9;border-radius:14px;padding:14px 8px;font-size:23px;font-weight:600;min-height:64px}
+.opts .pic{font-size:46px;height:56px;line-height:56px}.opts .pic svg{height:52px;width:66px}.opts .pic + span{font-size:18px}
+.opts .right{border-color:var(--ok);background:#e6f6ec}.opts .wrong{border-color:var(--bad);background:#fdecea}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0;min-height:56px}
+.tiles button{border:2px solid var(--line);background:#fffdf9;border-radius:12px;min-width:50px;min-height:52px;padding:8px 13px;font-size:24px;font-weight:600}
+.ans{border:2px dashed #d9c9b2;border-radius:14px;padding:8px;min-height:72px}
+.fb{border-radius:14px;padding:12px 14px;margin:12px 0;font-size:18px;line-height:1.6;text-align:left}
+.fb.ok{background:#e6f6ec}.fb.no{background:#fdecea}
+.score{font-size:56px;font-weight:800;color:var(--pri);text-align:center}
+table{border-collapse:collapse;width:100%;font-size:17px}td,th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left}
+@media(max-width:480px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.speed{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar"><a id="homeLink" class="tb" href="../index.html">← 回目錄</a><button class="tb hidden" id="allBtn">📖 選課</button><button id="reloadBtn" class="tb">🔄 更新</button>
+  <label class="speed">語速 <select id="speed"><option value="0.75">正常</option><option value="0.6">慢</option><option value="0.48">很慢</option><option value="0.38">超慢</option></select></label></div>
+  <h1 id="title"></h1>
+  <nav id="tabs"></nav>
+</header>
+<main id="main"></main>
+<script>
+/* 單字範圍依教材 Lesson 1-12；例句、題目、圖示皆為自編。
+   w: 英文 | 拼字練習的字 | 圖示（svg:名稱 為自繪） | 中文 | 例句 | 例句中文
+   p: 句型（_ 為替換處） | 中文 | 說明 | 替換字（英文:中文，逗號分隔）
+   c: 填空題 | 正解 | 誘答 | 誘答 | 中文 | 句型編號或說明 */
+const RAW = [
+{t:"身體部位", e:"🧍", w:`
+face|face|😊|臉|Wash your face, please.|請洗洗你的臉。
+eye|eye|👁️|眼睛|My mom has big eyes.|我媽媽有大大的眼睛。
+nose|nose|👃|鼻子|This is my nose.|這是我的鼻子。
+mouth|mouth|👄|嘴巴|This is my mouth.|這是我的嘴巴。
+ear|ear|👂|耳朵|The dog has long ears.|那隻狗有長長的耳朵。
+head|head|👤|頭|Look at my head.|看我的頭。
+leg|leg|🦵|腿|I have two legs.|我有兩條腿。
+arm|arm|💪|手臂|My dad has strong arms.|我爸爸有強壯的手臂。
+body|body|🧍|身體|The dog has a big body.|那隻狗有很大的身體。
+feet|feet|👣|腳（兩隻腳）|Look at my feet.|看我的腳。
+smile|smile|😄|微笑|My mom likes to smile.|我媽媽喜歡微笑。`,
+p:`
+This is my _.|這是我的＿。|只有一個，用 This is。|face:臉,nose:鼻子,mouth:嘴巴,ear:耳朵,head:頭,body:身體
+These are my _.|這些是我的＿。|兩個以上，用 These are，字尾通常加 s。feet 本身就是「兩隻腳」，不用加 s。|eyes:眼睛,ears:耳朵,legs:腿,arms:手臂,feet:腳
+My mom has _.|我媽媽有＿。|I 用 have；一個人（my mom、my sister）用 has。|a big nose:大鼻子,pretty eyes:漂亮的眼睛,long legs:長長的腿,strong arms:強壯的手臂`,
+c:`
+This ___ my nose.|is|are|am|這是我的鼻子。|1
+This is ___ head.|my|I|me|這是我的頭。|1
+These ___ my feet.|are|is|am|這些是我的腳。|2
+___ are my eyes.|These|This|That|這些是我的眼睛。|2
+I ___ two ears.|have|has|is|我有兩隻耳朵。|3
+My mom ___ big eyes.|has|have|are|我媽媽有大大的眼睛。|3
+My dad ___ strong arms.|has|have|is|我爸爸有強壯的手臂。|3
+Look ___ my face.|at|on|of|看我的臉。|「看著…」是 look at。`},
+
+{t:"動物和叫聲", e:"🦁", w:`
+monkey|monkey|🐒|猴子|The monkey can jump.|那隻猴子會跳。
+tiger|tiger|🐅|老虎|That tiger is big.|那隻老虎很大。
+lion|lion|🦁|獅子|A lion can roar.|獅子會吼叫。
+owl|owl|🦉|貓頭鷹|That owl is cute.|那隻貓頭鷹很可愛。
+scream|scream|😱|尖叫|Don't scream, please.|請不要尖叫。
+howl|howl|🐺🌕|（狼）嚎叫|That wolf can howl.|那隻狼會嚎叫。
+bark|bark|🐕💬|（狗）吠叫|My dog can bark.|我的狗會吠叫。
+roar|roar|🦁💥|（獅、虎）吼叫|The bear can roar.|那隻熊會吼叫。
+wolf|wolf|🐺|狼|The wolf is hungry.|那隻狼餓了。
+bear|bear|🐻|熊|That bear is strong.|那隻熊很強壯。
+guess|guess|🤔|猜|Can you guess my name?|你可以猜猜我的名字嗎？`,
+p:`
+That _ is big.|那隻＿很大。|That 是「那個」，後面接一隻動物，用 is。|monkey:猴子,tiger:老虎,lion:獅子,owl:貓頭鷹,wolf:狼,bear:熊
+It can _.|牠會＿。|can 是「會、能」，後面的動作不加 s，也不加 ing。|scream:尖叫,howl:嚎叫,bark:吠叫,roar:吼叫
+The lion is _.|那隻獅子＿。|用 is 說動物的樣子。兩個樣子中間用 and 連起來。|hungry:餓了,fast:很快,funny:很好笑,big and strong:又大又強壯`,
+c:`
+That owl ___ funny.|is|are|am|那隻貓頭鷹很好笑。|1
+___ lion is hungry.|That|These|They|那隻獅子餓了。|1
+My dog ___ bark.|can|is|has|我的狗會吠叫。|2
+A wolf can ___.|howl|howls|howling|狼會嚎叫。|2
+A lion can ___.|roar|roars|roaring|獅子會吼叫。|2
+The bear ___ strong.|is|are|can|那隻熊很強壯。|3
+The wolf ___ hungry.|is|are|have|那隻狼餓了。|3
+The tiger is big ___ strong.|and|at|can|那隻老虎又大又強壯。|3`},
+
+{t:"家人", e:"👪", w:`
+grandma|grandma|👵|奶奶；外婆|I love my grandma.|我愛我的奶奶（外婆）。
+grandpa|grandpa|👴|爺爺；外公|My grandpa is tall.|我的爺爺（外公）很高。
+uncle|uncle|👨|叔叔；伯伯；舅舅|My uncle is kind.|我的叔叔很親切。
+aunt|aunt|👩|阿姨；姑姑|My aunt is pretty.|我的阿姨很漂亮。
+cousin|cousin|👧🧒|堂（表）兄弟姊妹|She is my cousin.|她是我的堂（表）姊妹。
+nephew|nephew|👦|姪子；外甥|My nephew is cute.|我的姪子很可愛。
+niece|niece|👧|姪女；外甥女|My niece is tidy.|我的姪女很愛整潔。
+kind|kind|💝|親切的；好心的|My aunt is kind.|我的阿姨很親切。
+tidy|tidy|✨|整潔的；愛整齊的|My sister is tidy.|我的姊姊（妹妹）很愛整潔。
+cute|cute|👶|可愛的|The baby is cute.|那個寶寶很可愛。
+friendly|friendly|👋|友善的|My cousin is friendly.|我的堂（表）兄弟姊妹很友善。`,
+p:`
+My _ is nice.|我的＿人很好。|說一位家人，用 is。|grandma:奶奶,grandpa:爺爺,uncle:叔叔,aunt:阿姨,cousin:表哥,nephew:姪子,niece:姪女
+My brother is _.|我的哥哥（弟弟）很＿。|is 後面接「樣子、個性」的字。兩個中間用 and。|kind:親切,tidy:愛整潔,cute:可愛,friendly:友善,tall:高
+He is my _.|他是我的＿。|男生用 He，女生用 She。|uncle:叔叔,grandpa:爺爺,nephew:姪子,cousin:表哥
+She is my _.|她是我的＿。|女生用 She，男生用 He。|aunt:阿姨,grandma:奶奶,niece:姪女,cousin:表姊`,
+c:`
+My aunt ___ nice.|is|are|am|我的阿姨人很好。|1
+I love ___ grandma.|my|I|me|我愛我的奶奶。|my 是「我的」。
+My brother ___ tall.|is|has|are|我的哥哥很高。|2
+My cousin is kind ___ friendly.|and|at|my|我的表哥親切又友善。|2
+___ is my uncle.|He|She|They|他是我的叔叔。|3
+He ___ my grandpa.|is|are|am|他是我的爺爺。|3
+___ is my niece.|She|He|They|她是我的姪女。|4
+She is my ___.|aunt|uncle|nephew|她是我的阿姨。|4`},
+
+{t:"飲料和味道", e:"🧋", w:`
+lemonade|lemonade|🍋🥤|檸檬水|I want some lemonade, please.|請給我一些檸檬水。
+hot chocolate|chocolate|🍫☕|熱巧克力|I like hot chocolate.|我喜歡熱巧克力。
+coffee|coffee|☕|咖啡|My dad likes coffee.|我爸爸喜歡咖啡。
+a milkshake|milkshake|🍓🥛|奶昔|How about a milkshake?|來一杯奶昔怎麼樣？
+a smoothie|smoothie|🥤🥝|果昔；冰沙|I want a smoothie, please.|請給我一杯果昔。
+iced tea|iced|🧊🍵|冰茶|Let's have some iced tea.|我們來喝點冰茶吧。
+milk tea|milk|🧋|奶茶|I like to drink milk tea.|我喜歡喝奶茶。
+sour|sour|🍋😖|酸的|The lemonade is sour.|這檸檬水很酸。
+bitter|bitter|☕😣|苦的|The coffee is bitter.|這咖啡很苦。
+sweet|sweet|🍬😋|甜的|The hot chocolate is sweet.|這熱巧克力很甜。
+fresh|fresh|🍊✨|新鮮的|I want some fresh milk.|我想要一些新鮮的牛奶。`,
+p:`
+I want _, please.|請給我＿。|一杯一杯數的用 a（a smoothie）；檸檬水、茶這類用 some。|some lemonade:一些檸檬水,a milkshake:一杯奶昔,a smoothie:一杯果昔,some iced tea:一些冰茶,some milk tea:一些奶茶
+Let's have some _.|我們來喝點＿吧。|Let's 是「我們一起來…吧」。也可以說 How about…?（來一杯…怎麼樣？）|lemonade:檸檬水,hot chocolate:熱巧克力,iced tea:冰茶,milk tea:奶茶,coffee:咖啡
+This coffee is _.|這杯咖啡＿。|is 後面接味道。兩個味道用 and 連起來。|hot:很熱,bitter:很苦,sweet:很甜,hot and bitter:又熱又苦
+I like to drink _.|我喜歡喝＿。|like to 後面接動作。不喜歡就說 I don't like…。|lemonade:檸檬水,iced tea:冰茶,milk tea:奶茶,hot chocolate:熱巧克力`,
+c:`
+I want ___ smoothie, please.|a|some|an|請給我一杯果昔。|1
+I want ___ milk tea, please.|some|an|two|請給我一些奶茶。|1
+___ have some lemonade.|Let's|Let|Is|我們來喝點檸檬水吧。|2
+How ___ a milkshake?|about|is|to|來一杯奶昔怎麼樣？|2
+The lemonade ___ sour.|is|are|have|這檸檬水很酸。|3
+The coffee is hot ___ bitter.|and|to|at|這咖啡又熱又苦。|3
+I like ___ drink iced tea.|to|at|is|我喜歡喝冰茶。|4
+I ___ like coffee.|don't|doesn't|isn't|我不喜歡咖啡。|4`},
+
+{t:"點心", e:"🍪", w:`
+snack|snack|🍪🍿|點心|I want a snack, please.|請給我一份點心。
+some chips|chips|svg:chips|洋芋片|Do you want some chips?|你想要一些洋芋片嗎？
+a piece of cake|cake|🍰|一塊蛋糕|Mom has a piece of cake.|媽媽有一塊蛋糕。
+a piece of pie|pie|🥧|一塊派|Let's have a piece of pie.|我們來吃一塊派吧。
+a cookie|cookie|🍪|一片甜餅乾|Do you want a cookie?|你想要一片甜餅乾嗎？
+some crackers|crackers|svg:cracker|鹹餅乾；薄脆餅乾|They have some crackers.|他們有一些鹹餅乾。
+some candy|candy|🍬|糖果|I want some candy, please.|請給我一些糖果。
+some ice cream|cream|🍨|冰淇淋|Let's have some ice cream.|我們來吃點冰淇淋吧。
+a lollipop|lollipop|🍭|一支棒棒糖|My sister wants a lollipop.|我的姊姊（妹妹）想要一支棒棒糖。
+some popcorn|popcorn|🍿|爆米花|Do you want some popcorn?|你想要一些爆米花嗎？
+vanilla|vanilla|🍦|香草（口味）|I want some vanilla ice cream.|我想要一些香草冰淇淋。`,
+p:`
+Let's have _.|我們來吃＿吧。|Let's have… 是「我們來吃…吧」。|a snack:點心,some chips:一些洋芋片,a piece of cake:一塊蛋糕,a piece of pie:一塊派,some ice cream:一些冰淇淋
+Do you want _?|你想要＿嗎？|問 you 用 Do。一個用 a；一些用 some。|a cookie:一片甜餅乾,a lollipop:一支棒棒糖,some crackers:一些鹹餅乾,some candy:一些糖果,some popcorn:一些爆米花
+She has _.|她有＿。|I、They 用 have；He、She 用 has。|a cookie:一片甜餅乾,a lollipop:一支棒棒糖,some candy:一些糖果,a piece of pie:一塊派`,
+c:`
+Let's ___ a snack.|have|has|having|我們來吃點心吧。|1
+I want a piece ___ cake, please.|of|on|at|請給我一塊蛋糕。|「一塊…」是 a piece of…。
+Do you want ___ lollipop?|a|some|an|你想要一支棒棒糖嗎？|2
+Do you want ___ popcorn?|some|a|an|你想要一些爆米花嗎？|2
+___ you want a cookie?|Do|Does|Are|你想要一片甜餅乾嗎？|2
+She ___ a piece of pie.|has|have|is|她有一塊派。|3
+They ___ some chips.|have|has|is|他們有一些洋芋片。|3
+I want some candy, ___.|please|want|have|請給我一些糖果。|有禮貌地要東西，最後加 please。`},
+
+{t:"食物：喜歡、不喜歡", e:"🍝", w:`
+salad|salad|🥗|沙拉|I don't like salad.|我不喜歡沙拉。
+spaghetti|spaghetti|🍝|義大利麵|Does Tom like spaghetti?|Tom 喜歡義大利麵嗎？
+hot dog|dog|🌭|熱狗|Do you want a hot dog?|你想要一份熱狗嗎？
+French fries|fries|🍟|薯條|We like French fries.|我們喜歡薯條。
+sausage|sausage|svg:sausage|香腸|I want a sausage, please.|請給我一根香腸。
+dumpling|dumpling|🥟|餃子|Does Amy like dumplings?|Amy 喜歡餃子嗎？
+fried rice|rice|🍚🍳|炒飯|My dad likes fried rice.|我爸爸喜歡炒飯。
+fried chicken|chicken|🍗|炸雞|My sister loves fried chicken.|我的姊姊（妹妹）很愛炸雞。
+fried noodles|noodles|🍜|炒麵|I don't like fried noodles.|我不喜歡炒麵。
+sandwich|sandwich|🥪|三明治|Do you want a sandwich?|你想要一個三明治嗎？
+bench|bench|svg:bench|長椅|There is a dog on the bench.|長椅上有一隻狗。`,
+p:`
+I like _.|我喜歡＿。|I、We、They 用 like；一個人（Amy、my dad）用 likes。|salad:沙拉,spaghetti:義大利麵,French fries:薯條,dumplings:餃子,fried rice:炒飯,fried chicken:炸雞,fried noodles:炒麵
+Tom doesn't like _.|Tom 不喜歡＿。|I、We、They 用 don't；一個人用 doesn't，後面的 like 不加 s。|salad:沙拉,spaghetti:義大利麵,French fries:薯條,dumplings:餃子,fried rice:炒飯,fried noodles:炒麵
+Does Amy like _?|Amy 喜歡＿嗎？|問一個人用 Does，問 you 用 Do，後面的 like 不加 s。回答：Yes, she does. / No, she doesn't.|salad:沙拉,spaghetti:義大利麵,French fries:薯條,dumplings:餃子,fried rice:炒飯,fried chicken:炸雞`,
+c:`
+We ___ dumplings.|like|likes|liking|我們喜歡餃子。|1
+Amy ___ fried rice.|likes|like|liking|Amy 喜歡炒飯。|1
+Tom ___ like salad.|doesn't|don't|isn't|Tom 不喜歡沙拉。|2
+I ___ like fried noodles.|don't|doesn't|isn't|我不喜歡炒麵。|2
+___ Amy like spaghetti?|Does|Do|Is|Amy 喜歡義大利麵嗎？|3
+Does Tom ___ French fries?|like|likes|liking|Tom 喜歡薯條嗎？|3
+___ you want a sandwich?|Do|Does|Is|你想要一個三明治嗎？|3
+There is a dog ___ the bench.|on|under|in|長椅上有一隻狗。|on 是「在上面」；under 是「在下面」。`},
+
+{t:"水果", e:"🍓", w:`
+lemon|lemon|🍋|檸檬|This lemon is sour.|這顆檸檬很酸。
+strawberry|strawberry|🍓|草莓|My friend likes strawberries.|我的朋友喜歡草莓。
+cherry|cherry|🍒|櫻桃|Do they like cherries?|他們喜歡櫻桃嗎？
+watermelon|watermelon|🍉|西瓜|My dad loves watermelons.|我爸爸很愛西瓜。
+pineapple|pineapple|🍍|鳳梨|Does Tom like pineapples?|Tom 喜歡鳳梨嗎？
+papaya|papaya|svg:papaya|木瓜|I don't like papayas.|我不喜歡木瓜。
+kiwi|kiwi|🥝|奇異果|We love kiwis.|我們很愛奇異果。
+peach|peach|🍑|桃子|I want a peach, please.|請給我一顆桃子。
+coconut|coconut|🥥|椰子|Do you want a coconut?|你想要一顆椰子嗎？
+guava|guava|svg:guava|芭樂|Amy doesn't like guavas.|Amy 不喜歡芭樂。
+vendor|vendor|svg:vendor|攤販；小販|My uncle is a fruit vendor.|我的叔叔是水果攤販。`,
+p:`
+I love _.|我很愛＿。|說喜歡某種水果，要用複數：多數加 s；strawberry、cherry 去 y 加 ies；peach 加 es。|lemons:檸檬,strawberries:草莓,cherries:櫻桃,watermelons:西瓜,peaches:桃子,kiwis:奇異果
+Do they like _?|他們喜歡＿嗎？|問 they、you 用 Do；問一個人用 Does。|pineapples:鳳梨,papayas:木瓜,kiwis:奇異果,peaches:桃子,coconuts:椰子,guavas:芭樂
+She doesn't like _.|她不喜歡＿。|She、He 用 doesn't，後面的 like 不加 s。喜歡的話是 She likes…。|lemons:檸檬,papayas:木瓜,cherries:櫻桃,coconuts:椰子,guavas:芭樂`,
+c:`
+I like ___.|strawberries|strawberry|strawberrys|我喜歡草莓。|1
+My mom loves ___.|cherries|cherry|cherrys|我媽媽很愛櫻桃。|1
+Do they like ___?|peaches|peach|peachs|他們喜歡桃子嗎？|1
+___ they like kiwis?|Do|Does|Are|他們喜歡奇異果嗎？|2
+___ Tom like papayas?|Does|Do|Is|Tom 喜歡木瓜嗎？|2
+She ___ like lemons.|doesn't|don't|isn't|她不喜歡檸檬。|3
+My sister ___ watermelons.|likes|like|liking|我的姊姊喜歡西瓜。|3
+Do you want ___ guava?|a|an|two|你想要一顆芭樂嗎？|一顆用 a；guava 不是母音開頭，不用 an。`},
+
+{t:"動物在哪裡", e:"🐘", w:`
+elephant|elephant|🐘|大象|There is an elephant by the water.|水邊有一隻大象。
+crocodile|crocodile|🐊|鱷魚|There is a crocodile in the water.|水裡有一隻鱷魚。
+snake|snake|🐍|蛇|I see a snake under the tree.|我看到樹下有一條蛇。
+mouse|mouse|🐁|老鼠|I see a mouse in the box.|我看到盒子裡有一隻老鼠。
+dolphin|dolphin|🐬|海豚|I see a dolphin in the water.|我看到水裡有一隻海豚。
+shark|shark|🦈|鯊魚|That shark can swim fast.|那隻鯊魚能游得很快。
+seal|seal|🦭|海豹|The seal can swim.|那隻海豹會游泳。
+penguin|penguin|🐧|企鵝|That penguin is cute.|那隻企鵝很可愛。
+gorilla|gorilla|🦍|大猩猩|I see a gorilla by the tree.|我看到樹旁邊有一隻大猩猩。
+ice|ice|🧊|冰|There is ice in the water.|水裡有冰。
+gray|gray|svg:gray|灰色的|That mouse is gray.|那隻老鼠是灰色的。`,
+p:`
+I see a _ in the water.|我看到水裡有一隻＿。|一隻用 a；elephant 是母音開頭，要說 an elephant。|crocodile:鱷魚,dolphin:海豚,shark:鯊魚,seal:海豹,penguin:企鵝
+There is a _ under the tree.|樹下有一隻＿。|There is 是「有（一個）」。in 在裡面、under 在下面、by 在旁邊。問句把 Is 放前面：Is there…?|snake:蛇,mouse:老鼠,gorilla:大猩猩,penguin:企鵝
+The _ can swim.|那隻＿會游泳。|can 後面的動作不加 s，也不加 ing。|dolphin:海豚,shark:鯊魚,seal:海豹,penguin:企鵝,crocodile:鱷魚`,
+c:`
+I see ___ elephant by the tree.|an|a|two|我看到樹旁邊有一隻大象。|1
+I see ___ shark in the water.|a|an|two|我看到水裡有一隻鯊魚。|1
+There ___ a snake under the rock.|is|are|am|石頭下面有一條蛇。|2
+There is a mouse ___ the box.|in|under|by|盒子裡面有一隻老鼠。|2
+There is a gorilla ___ the tree.|by|under|in|樹旁邊有一隻大猩猩。|2
+There is a snake ___ the tree.|under|in|by|樹下面有一條蛇。|2
+___ there ice in the water?|Is|Are|Do|水裡有冰嗎？|2
+The seal can ___.|swim|swims|swimming|那隻海豹會游泳。|3`},
+
+{t:"房間裡的東西", e:"🛋️", w:`
+table|table|svg:table|桌子|Is there a table in your room?|你的房間裡有桌子嗎？
+rug|rug|svg:rug|小地毯|There is a rug in her room.|她的房間裡有一塊小地毯。
+closet|closet|svg:closet|衣櫥|There is a closet in my room.|我的房間裡有一個衣櫥。
+fan|fan|svg:fan|電風扇|I have a fan next to my bed.|我的床旁邊有一台電風扇。
+clock|clock|🕓|時鐘|There is a clock on the wall.|牆上有一個時鐘。
+pillow|pillow|svg:pillow|枕頭|Is there a pillow on the bed?|床上有枕頭嗎？
+wall|wall|🧱|牆壁|The wall is blue.|那面牆是藍色的。
+lamp|lamp|svg:lamp|檯燈；立燈|There is a lamp on the table.|桌上有一盞檯燈。
+blanket|blanket|svg:blanket|毯子|She has a red blanket.|她有一條紅色的毯子。
+sofa|sofa|🛋️|沙發|There is a sofa in his room.|他的房間裡有一張沙發。
+alarm clock|alarm|⏰|鬧鐘|My alarm clock is on the table.|我的鬧鐘在桌上。`,
+p:`
+There is a _ in my room.|我的房間裡有＿。|There is 是「有（一個）」。|table:一張桌子,rug:一塊地毯,closet:一個衣櫥,fan:一台電風扇,clock:一個時鐘,lamp:一盞燈,sofa:一張沙發
+Is there a _ in your room?|你的房間裡有＿嗎？|問句把 Is 搬到最前面。回答：Yes, there is. / No, there isn't.|table:桌子,rug:地毯,closet:衣櫥,fan:電風扇,lamp:燈,sofa:沙發
+She has a _ in her room.|她的房間裡有＿。|I 用 have；He、She 用 has。她的 her、他的 his、我的 my。|pillow:一個枕頭,blanket:一條毯子,lamp:一盞燈,fan:一台電風扇,clock:一個時鐘`,
+c:`
+There ___ a sofa in my room.|is|are|have|我的房間裡有一張沙發。|1
+___ there a lamp in your room?|Is|Are|Do|你的房間裡有燈嗎？|2
+Is ___ a fan in her room?|there|they|these|她的房間裡有電風扇嗎？|2
+I ___ a blue pillow.|have|has|is|我有一個藍色的枕頭。|3
+He has a closet in ___ room.|his|her|he|他的房間裡有一個衣櫥。|3
+Amy has a rug in ___ room.|her|his|she|Amy 在她的房間裡有一塊地毯。|3
+There is a clock ___ the wall.|on|in|under|牆上有一個時鐘。|在牆上、桌上用 on。
+The lamp is next ___ my bed.|to|at|on|那盞燈在我的床旁邊。|next to 是「在…旁邊」。`},
+
+{t:"數字 11 到 100", e:"🔢", w:`
+eleven|eleven|#11|十一|There are eleven books in the box.|箱子裡有十一本書。
+twelve|twelve|#12|十二|My sister is twelve years old.|我的姊姊十二歲。
+thirteen|thirteen|#13|十三|There are thirteen dogs by the lake.|湖邊有十三隻狗。
+fourteen|fourteen|#14|十四|I have fourteen pencils.|我有十四枝鉛筆。
+fifteen|fifteen|#15|十五|My cousin is fifteen years old.|我的表哥十五歲。
+sixteen|sixteen|#16|十六|She has sixteen cookies.|她有十六片甜餅乾。
+seventeen|seventeen|#17|十七|There are seventeen boats on the lake.|湖上有十七艘船。
+eighteen|eighteen|#18|十八|My brother is eighteen years old.|我的哥哥十八歲。
+nineteen|nineteen|#19|十九|There are nineteen birds in the tree.|樹上有十九隻鳥。
+twenty|twenty|#20|二十|We have twenty chairs.|我們有二十張椅子。
+thirty|thirty|#30|三十|My uncle is thirty years old.|我的叔叔三十歲。
+forty|forty|#40|四十|There are forty people on the bus.|公車上有四十個人。
+fifty|fifty|#50|五十|My aunt is fifty years old.|我的阿姨五十歲。
+sixty|sixty|#60|六十|There are sixty cars by the lake.|湖邊有六十輛車。
+seventy|seventy|#70|七十|There are seventy flowers in the box.|箱子裡有七十朵花。
+eighty|eighty|#80|八十|He has eighty cows.|他有八十頭牛。
+ninety|ninety|#90|九十|My grandpa is ninety years old.|我的爺爺九十歲。
+one hundred|hundred|#100|一百|There are one hundred apples in the box.|箱子裡有一百顆蘋果。
+wave|wave|🌊|海浪|That wave is big.|那個海浪很大。`,
+p:`
+There are _ birds in the tree.|樹上有＿隻鳥。|兩個以上用 There are，東西要用複數（birds）。|eleven:十一,twelve:十二,fifteen:十五,nineteen:十九,twenty:二十,thirty:三十
+My cousin is _ years old.|我的表哥＿歲。|說年紀用 is，不用 has。聽清楚：-teen 唸得長又重，-ty 唸得短又輕。|thirteen:十三,thirty:三十,fourteen:十四,forty:四十,sixteen:十六,sixty:六十
+I have _ cars.|我有＿輛車。|I、We 用 have；He、She 用 has。|seventeen:十七,seventy:七十,eighteen:十八,eighty:八十,ninety:九十,one hundred:一百`,
+c:`
+There ___ twelve birds in the tree.|are|is|am|樹上有十二隻鳥。|1
+There are fifteen ___ on the lake.|boats|boat|boates|湖上有十五艘船。|1
+There are ___ people on the bus.|fifty|fifteen|five|公車上有五十個人。|fifty 是 50；fifteen 是 15；five 是 5。
+My uncle is ___ years old.|forty|fourteen|four|我的叔叔四十歲。|forty 是 40；fourteen 是 14；four 是 4。
+My sister is eleven ___ old.|years|year|yes|我的姊姊十一歲。|2
+My grandma ___ eighty years old.|is|has|are|我的奶奶八十歲。|2
+I ___ thirteen cars.|have|has|am|我有十三輛車。|3
+He ___ twenty cows.|has|have|is|他有二十頭牛。|3`},
+
+{t:"洗一洗、擦一擦", e:"🧼", w:`
+dirty|dirty|svg:dirty|髒的|My dog is dirty.|我的狗很髒。
+clean|clean|🧹|打掃；清潔|I'm cleaning my room.|我正在打掃我的房間。
+wet|wet|💦|濕的|My hair is wet.|我的頭髮濕了。
+dry|dry|💨|弄乾；吹乾|She is drying the dog.|她正在把狗弄乾。
+rub|rub|🤲|搓；擦|I'm rubbing my hands.|我正在搓手。
+rinse|rinse|🚿|沖洗|She is rinsing the cup.|她正在沖洗杯子。
+wash|wash|🫧|洗|I'm washing my face.|我正在洗臉。
+soap|soap|🧼|肥皂|Here is some soap.|這裡有一些肥皂。
+tissue paper|tissue|svg:tissue|面紙|Do you want some tissue paper?|你想要一些面紙嗎？
+paper towel|towel|🧻|紙巾|I have a paper towel.|我有一張紙巾。
+saucer|saucer|svg:saucer|茶碟；杯碟|The cup is on the saucer.|杯子在茶碟上。`,
+p:`
+I'm _ my dog.|我正在＿我的狗。|正在做的事：am／is ＋ 動詞ing。rinse 去 e 變 rinsing；rub 多一個 b 變 rubbing。|washing:洗,rinsing:沖洗,rubbing:擦,drying:弄乾
+That boy is _.|那個男孩＿。|用 is 說他現在的樣子。|dirty:很髒,wet:濕了,clean:很乾淨,dry:是乾的
+Here is some _.|這裡有一些＿。|拿東西給別人時可以說 Here is…。soap、water 不加 s，用 is。|soap:肥皂,tissue paper:面紙,water:水`,
+c:`
+I'm ___ my dog.|washing|wash|washes|我正在洗我的狗。|1
+She ___ drying her hair.|is|are|am|她正在吹乾頭髮。|1
+I ___ rinsing the cup.|am|is|are|我正在沖洗杯子。|1
+He is ___ his hands.|rubbing|rub|rubs|他正在搓手。|1
+That dog ___ wet.|is|are|am|那隻狗濕了。|2
+Here ___ some soap.|is|are|am|這裡有一些肥皂。|3
+Please ___ your hands.|wash|washing|washes|請洗手。|Please 後面用原來的動詞，不加 s、不加 ing。
+Do you want ___ paper towel?|a|an|two|你想要一張紙巾嗎？|一張用 a；paper 不是母音開頭，不用 an。`},
+
+{t:"每天做的事", e:"🪥", w:`
+clean my room|clean|🧹🛏️|打掃我的房間|She is cleaning her room.|她正在打掃她的房間。
+put on my shoes|put|👟👣|穿上我的鞋子|I am putting on my shoes.|我正在穿鞋子。
+take off my shoes|take|👟💨|脫掉我的鞋子|Please take off your shoes.|請脫掉你的鞋子。
+open the door|open|svg:dooropen|打開門|I can open the door.|我會開門。
+close the door|close|🚪|關上門|Please close the door.|請關門。
+get dressed|dressed|👕👖|穿好衣服|I am getting dressed.|我正在穿衣服。
+set the table|table|🍽️|擺餐具|She is setting the table.|她正在擺餐具。
+feed the dog|feed|🐶🍖|餵狗|I can feed the dog.|我會餵狗。
+take a shower|shower|🚿|淋浴；洗澡|I am taking a shower.|我正在洗澡。
+brush my teeth|brush|🪥|刷牙|She is brushing her teeth.|她正在刷牙。
+comb my hair|comb|svg:comb|梳頭髮|I can comb my hair.|我會梳頭髮。
+make my bed|make|🛏️|整理床鋪|He is making his bed.|他正在整理床鋪。
+rubber band|rubber|svg:band|橡皮筋|I have a red rubber band.|我有一條紅色的橡皮筋。`,
+p:`
+I can _.|我會＿。|can 後面用原來的動詞，不加 ing。|clean my room:打掃我的房間,open the door:開門,set the table:擺餐具,feed the dog:餵狗,comb my hair:梳頭髮,make my bed:整理床鋪
+I am _.|我正在＿。|正在做的事：am／is ＋ 動詞ing。take、make 去 e；put、get、set 多一個 t。|cleaning my room:打掃房間,putting on my shoes:穿鞋子,getting dressed:穿衣服,taking a shower:洗澡,brushing my teeth:刷牙,combing my hair:梳頭髮
+Please _.|請＿。|請別人做事：Please ＋ 原來的動詞。|open the door:開門,close the door:關門,take off your shoes:脫掉你的鞋子,feed the dog:餵狗,set the table:擺餐具`,
+c:`
+I can ___ my bed.|make|making|makes|我會整理床鋪。|1
+I ___ setting the table.|am|is|are|我正在擺餐具。|2
+My brother ___ taking a shower.|is|are|am|我的弟弟正在洗澡。|2
+He is ___ his teeth.|brushing|brush|brushes|他正在刷牙。|2
+I am ___ dressed.|getting|get|gets|我正在穿衣服。|2
+Please ___ the door.|close|open|closing|請關門。|3
+She is combing ___ hair.|her|his|she|她正在梳她的頭髮。|她的 her、他的 his。
+He is making ___ bed.|his|her|he|他正在整理他的床鋪。|他的 his、她的 her。`}
+];
+
+/* ===== 自繪圖示 ===== */
+const S=(b)=>`<svg viewBox="0 0 100 80" aria-hidden="true">${b}</svg>`;
+const SVG={
+chips:S('<path d="M15 45h70l-9 28H24z" fill="#3f8fd2"/><g fill="#f6c343" stroke="#c98a12" stroke-width="2"><ellipse cx="32" cy="38" rx="17" ry="10" transform="rotate(-25 32 38)"/><ellipse cx="66" cy="38" rx="17" ry="10" transform="rotate(25 66 38)"/><ellipse cx="49" cy="28" rx="17" ry="10"/></g>'),
+cracker:S('<g stroke="#a8702a" stroke-width="2"><rect x="38" y="10" width="46" height="46" rx="5" fill="#e3b069"/><rect x="16" y="24" width="46" height="46" rx="5" fill="#f0c683"/></g><g fill="#a8702a"><circle cx="28" cy="36" r="2.5"/><circle cx="39" cy="36" r="2.5"/><circle cx="50" cy="36" r="2.5"/><circle cx="28" cy="47" r="2.5"/><circle cx="39" cy="47" r="2.5"/><circle cx="50" cy="47" r="2.5"/><circle cx="28" cy="58" r="2.5"/><circle cx="39" cy="58" r="2.5"/><circle cx="50" cy="58" r="2.5"/></g>'),
+sausage:S('<path d="M20 28Q48 66 80 34" fill="none" stroke="#7d2f1c" stroke-width="24" stroke-linecap="round"/><path d="M20 28Q48 66 80 34" fill="none" stroke="#b6492c" stroke-width="19" stroke-linecap="round"/><path d="M34 34l-6 10M49 42l-3 11M64 38l3 11" stroke="#7d2f1c" stroke-width="3"/>'),
+bench:S('<g fill="#b9793f"><rect x="10" y="16" width="80" height="8"/><rect x="10" y="28" width="80" height="8"/><rect x="6" y="46" width="88" height="8"/></g><g fill="#4b5563"><rect x="16" y="12" width="5" height="60"/><rect x="79" y="12" width="5" height="60"/></g>'),
+papaya:S('<path d="M50 6C62 20 80 34 76 54S50 78 34 70 22 40 34 26 46 14 50 6z" fill="#e8892b"/><path d="M50 14C60 26 73 38 70 53S49 71 37 65 29 42 38 31 47 21 50 14z" fill="#ffb14e"/><ellipse cx="51" cy="50" rx="9" ry="15" fill="#f7d9a0"/><g fill="#2b2b2b"><circle cx="48" cy="42" r="3"/><circle cx="55" cy="45" r="3"/><circle cx="48" cy="51" r="3"/><circle cx="55" cy="54" r="3"/><circle cx="50" cy="60" r="3"/></g>'),
+guava:S('<path d="M36 10q10-2 12 8" fill="none" stroke="#6b4a2b" stroke-width="3"/><path d="M38 14C56 14 64 32 62 48S48 74 36 74 10 64 10 46 22 14 38 14z" fill="#8cc152"/><circle cx="70" cy="52" r="23" fill="#8cc152"/><circle cx="70" cy="52" r="19" fill="#f7f9e3"/><g fill="#d9c98c"><circle cx="70" cy="43" r="2.5"/><circle cx="78" cy="49" r="2.5"/><circle cx="76" cy="58" r="2.5"/><circle cx="65" cy="59" r="2.5"/><circle cx="62" cy="50" r="2.5"/></g>'),
+vendor:S('<path d="M10 10h80l6 16H4z" fill="#e2574c"/><path d="M28 10h14l-2 16H22zM58 10h14l6 16H60z" fill="#fff"/><path d="M10 26v50M90 26v50" stroke="#8a5a2b" stroke-width="4"/><circle cx="50" cy="37" r="8" fill="#f3c59b"/><path d="M36 58q0-13 14-13t14 13z" fill="#3f8fd2"/><rect x="8" y="58" width="84" height="18" fill="#b9793f"/><circle cx="22" cy="55" r="5" fill="#e2574c"/><circle cx="32" cy="55" r="5" fill="#f6a623"/><circle cx="70" cy="55" r="5" fill="#8cc152"/><circle cx="80" cy="55" r="5" fill="#e2574c"/>'),
+gray:S('<circle cx="50" cy="40" r="32" fill="#9a9a9a"/>'),
+table:S('<rect x="8" y="22" width="84" height="10" rx="3" fill="#b9793f"/><rect x="16" y="32" width="7" height="42" fill="#96602f"/><rect x="77" y="32" width="7" height="42" fill="#96602f"/>'),
+rug:S('<ellipse cx="50" cy="46" rx="46" ry="24" fill="#7b4bb0"/><ellipse cx="50" cy="46" rx="35" ry="17" fill="#f6c343"/><ellipse cx="50" cy="46" rx="22" ry="10" fill="#e2574c"/>'),
+closet:S('<rect x="22" y="4" width="56" height="68" fill="#d49a5b" stroke="#8a5a2b" stroke-width="3"/><path d="M50 4v68" stroke="#8a5a2b" stroke-width="3"/><circle cx="45" cy="40" r="2.5"/><circle cx="55" cy="40" r="2.5"/><path d="M26 72v6M74 72v6" stroke="#8a5a2b" stroke-width="5"/>'),
+fan:S('<rect x="47" y="50" width="6" height="22" fill="#4a7fb5"/><rect x="30" y="70" width="40" height="7" rx="3" fill="#4a7fb5"/><circle cx="50" cy="30" r="27" fill="#eef5fc" stroke="#4a7fb5" stroke-width="3"/><g fill="#7fb2e5"><ellipse cx="50" cy="17" rx="7" ry="11"/><ellipse cx="38" cy="37" rx="7" ry="11" transform="rotate(60 38 37)"/><ellipse cx="62" cy="37" rx="7" ry="11" transform="rotate(-60 62 37)"/></g><circle cx="50" cy="30" r="5" fill="#2c68bb"/>'),
+pillow:S('<path d="M12 18Q50 26 88 18 80 42 88 66 50 58 12 66 20 42 12 18z" fill="#bcdcf5" stroke="#6fa3cc" stroke-width="3"/>'),
+lamp:S('<path d="M36 6h28l12 30H24z" fill="#e2574c"/><rect x="47" y="36" width="6" height="32" fill="#a8802a"/><rect x="32" y="68" width="36" height="7" rx="3" fill="#a8802a"/>'),
+blanket:S('<rect x="12" y="16" width="76" height="50" rx="8" fill="#69b35c"/><path d="M12 32h76M12 50h76M32 16v50M50 16v50M68 16v50" stroke="#d8efc9" stroke-width="3"/><path d="M12 66h76" stroke="#3d7a33" stroke-width="5"/>'),
+dirty:S('<path d="M30 10l12 6h16l12-6 20 14-10 16-8-5v37H28V35l-8 5L10 24z" fill="#f4f4f4" stroke="#8b8b8b" stroke-width="2"/><g fill="#7a5230"><circle cx="42" cy="36" r="7"/><circle cx="58" cy="50" r="9"/><circle cx="40" cy="60" r="5"/><circle cx="61" cy="29" r="4"/></g>'),
+tissue:S('<path d="M36 36Q30 12 46 16 52 2 60 16 74 14 64 36z" fill="#fff" stroke="#b9c4cf" stroke-width="2"/><rect x="14" y="36" width="72" height="36" rx="4" fill="#69b35c"/><ellipse cx="50" cy="37" rx="20" ry="4" fill="#3d7a33"/>'),
+saucer:S('<path d="M30 14h36v18q0 18-18 18T30 32z" fill="#fff" stroke="#8b8b8b" stroke-width="2.5"/><path d="M66 20q14 0 10 11-3 7-12 7" fill="none" stroke="#8b8b8b" stroke-width="3"/><ellipse cx="50" cy="58" rx="43" ry="12" fill="#ffcf5c" stroke="#d9541e" stroke-width="3"/><ellipse cx="50" cy="55" rx="22" ry="5" fill="#f0b83a"/>'),
+dooropen:S('<rect x="26" y="6" width="42" height="68" fill="#cfe8fb" stroke="#8a5a2b" stroke-width="4"/><path d="M26 6L6 14v66l20-6z" fill="#b9793f" stroke="#8a5a2b" stroke-width="2"/><circle cx="11" cy="46" r="2.5" fill="#f6c343"/>'),
+comb:S('<rect x="10" y="18" width="80" height="16" rx="5" fill="#2c68bb"/><path d="M15 34v28M24 34v28M33 34v28M42 34v28M51 34v28M60 34v28M69 34v28M78 34v28M86 34v28" stroke="#2c68bb" stroke-width="4"/>'),
+band:S('<path d="M20 30Q30 8 52 22T84 34 66 62 44 56 20 30z" fill="none" stroke="#c4362d" stroke-width="6"/>')
+};
+const rows=s=>s.trim().split('\n').map(x=>x.split('|'));
+const L=RAW.map((l,i)=>({n:i+1,t:l.t,e:l.e,
+  w:rows(l.w).map((a,k)=>({key:`w${i+1}.${k}`,en:a[0],sp:a[1],pic:a[2],zh:a[3],s:a[4],sz:a[5]})),
+  p:rows(l.p).map(a=>({t:a[0],zh:a[1],note:a[2],subs:a[3].split(',').map(x=>x.split(':'))})),
+  c:rows(l.c).map((a,k)=>({key:`c${i+1}.${k}`,t:a[0],a:a[1],d:[a[2],a[3]],zh:a[4],note:a[5]}))}));
+L.forEach(l=>l.c.forEach(c=>{if(/^\d+$/.test(c.note))c.note=l.p[c.note-1].note;}));
+
+/* ===== 工具 ===== */
+const $=id=>document.getElementById(id), main=$('main');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const el=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild;};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+const pic=p=>p[0]==='#'?`<span class="pic num">${p.slice(1)}</span>`:p.startsWith('svg:')?`<span class="pic">${SVG[p.slice(4)]}</span>`:`<span class="pic">${p}</span>`;
+const enSpan=t=>`<span class="en">${t.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</span>`;
+const stars=p=>p>=90?'⭐⭐⭐':p>=70?'⭐⭐':p>=40?'⭐':'💪';
+
+/* ===== 發音 ===== */
+let voice=null;
+const pickVoice=()=>{const v=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));voice=v.find(x=>/Samantha/.test(x.name))||v.find(x=>/Google US/.test(x.name))||v[0]||null;};
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+const sp=$('speed');sp.value=String(get('kidEng_speed',0.6));if(!sp.value)sp.value='0.6';
+sp.onchange=()=>put('kidEng_speed',+sp.value);
+function speak(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=+sp.value;if(voice)u.voice=voice;speechSynthesis.speak(u);}
+document.addEventListener('click',e=>{const w=e.target.closest('.en .w');if(!w)return;speak(w.textContent.replace(/[^A-Za-z' ]/g,''));w.classList.add('say');setTimeout(()=>w.classList.remove('say'),700);});
+
+/* ===== 口說辨識 ===== */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const NW={eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,two:2};
+const norm=s=>s.toLowerCase().replace(/’/g,"'").replace(/\b(one|a) hundred\b/g,'100').replace(/\b(it|that|she|he|here)'s\b/g,'$1 is').replace(/\bi'm\b/g,'i am').replace(/\blet's\b/g,'lets').replace(/n't\b/g,' not').replace(/\bcan not\b/g,'cannot').replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean).map(w=>w in NW?String(NW[w]):w);
+function match(t,h){const m=t.length,n=h.length,d=Array.from({length:m+1},()=>Array(n+1).fill(0));for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)d[i][j]=t[i]===h[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);const hit=Array(m).fill(false);let i=0,j=0;while(i<m&&j<n){if(t[i]===h[j]){hit[i++]=true;j++;}else if(d[i+1][j]>=d[i][j+1])i++;else j++;}return hit;}
+let rec=null;
+function stopRec(){if(rec){const r=rec;rec=null;r.onend=r.onresult=r.onerror=null;try{r.abort()}catch(_){}}}
+/* box 內需有 .en（句子）與 .res（結果） */
+function listenTo(text,btn,box){
+  const res=box.querySelector('.res');
+  if(rec){try{rec.stop()}catch(_){}return;}
+  if(!SR){res.innerHTML='<div class="fb no">這裡不能自動聽你唸。請用 iPad 的 Safari 打開網站，並打開 Siri。你還是可以按 🔊 聽，再自己跟著唸。</div>';return;}
+  try{speechSynthesis.cancel()}catch(_){}
+  const lab=btn.textContent,r=rec=new SR();let heard=[],err='';
+  r.lang='en-US';r.interimResults=true;r.maxAlternatives=3;
+  btn.classList.add('live');btn.textContent='⏹ 唸完按這裡';res.innerHTML='<p class="hint">請大聲唸出來…</p>';
+  const tid=setTimeout(()=>{try{r.stop()}catch(_){}},12000);
+  r.onresult=e=>{const alts=[[]];heard=[];for(const x of e.results)for(let k=0;k<x.length;k++)(alts[k]=alts[k]||[]).push(x[k].transcript);heard=alts.map(a=>a.join(' '));};
+  r.onerror=e=>{err=e.error;};
+  r.onend=()=>{clearTimeout(tid);if(rec===r)rec=null;btn.classList.remove('live');btn.textContent=lab;
+    if(!heard.length){res.innerHTML=`<div class="fb no">${/not-allowed/.test(err)?'麥克風或語音辨識沒有開放。請大人確認 Siri 已打開，並允許麥克風。':'沒聽到，靠近一點、大聲一點，再試一次。'}</div>`;return;}
+    /* 逐字對照：畫面上一個字可能等於多個辨識字（I'm = I am） */
+    const ws=text.split(' '),map=[];ws.forEach((w,i)=>norm(w).forEach(()=>map.push(i)));let t=ws.flatMap(norm);
+    if(/one hundred/.test(text)){const i=t.indexOf('one');t.splice(i,2,'100');map.splice(i,1);}
+    let best=null;heard.forEach(h=>{const x=match(t,norm(h));const s=x.filter(Boolean).length;if(!best||s>best.s)best={x,s,h};});
+    const spans=[...box.querySelectorAll('.en .w')];spans.forEach((s,i)=>{const ids=map.map((m,k)=>m===i?k:-1).filter(k=>k>=0);s.classList.remove('hit','miss');if(ids.length)s.classList.add(ids.every(k=>best.x[k])?'hit':'miss');});
+    const i100=spans.findIndex(s=>s.textContent==='one');if(i100>=0&&/one hundred/.test(text)){spans[i100].className=spans[i100+1].className;}
+    const pc=Math.round(best.s/t.length*100);
+    const d=document.createElement('div');d.className='fb '+(pc>=70?'ok':'no');d.textContent=`${stars(pc)} ${pc>=90?'唸得很清楚！':'紅色的字點一下聽聽看，再唸一次。'}　電腦聽到：${best.h}`;res.replaceChildren(d);
+  };
+  try{r.start()}catch(_){rec=null;btn.classList.remove('live');btn.textContent=lab;}
+}
+
+/* ===== 紀錄與錯題 ===== */
+const LS='kidEng_g2_words';
+let DB=get(LS,{exam:{},weak:{},prac:{}});
+const save=()=>put(LS,DB);
+/* 錯題：答錯設為 2，之後每答對一次減 1，連續補足兩次才移除 */
+function mark(key,ok,type){const k=(type==='order'?'s'+key.slice(1):key);if(!ok)DB.weak[k]=2;else if(DB.weak[k]&&--DB.weak[k]<=0)delete DB.weak[k];save();}
+function setRec(kind,id,pc){const o=DB[kind][id]||{n:0,best:0};o.n++;o.best=Math.max(o.best,pc);o.last=pc;o.at=new Date().toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});DB[kind][id]=o;save();}
+
+/* ===== 出題 ===== */
+const find=k=>{const m=k.slice(1).split('.');const l=L[m[0]-1];return l&&(k[0]==='c'?l.c:l.w)[m[1]];};
+const lesOf=x=>L[x.key.slice(1).split('.')[0]-1];
+const mkWord=(type,x)=>({type,x,opts:/listen|pick/.test(type)?shuf([x,...shuf(lesOf(x).w.filter(y=>y!==x)).slice(0,3)]):null});
+const mkCloze=x=>({type:'cloze',x,opts:shuf([x.a,...x.d])});
+const mkOrder=x=>({type:'order',x});
+const fromKey=k=>{const x=find(k);if(!x)return null;return k[0]==='c'?mkCloze(x):k[0]==='s'?mkOrder(x):mkWord(shuf(['listen','pick','spell'])[0],x);};
+/* 從多課平均抽題，單字不重複 */
+function build(ls,plan){
+  const total=Object.values(plan).reduce((a,b)=>a+b,0);
+  const spread=f=>{const pools=shuf(ls).map(l=>shuf(f(l)));const o=[];while(pools.some(p=>p.length))pools.forEach(p=>p.length&&o.push(p.pop()));return o;};
+  const ws=spread(l=>l.w),cs=spread(l=>l.c);let i=0;const q=[];
+  for(const t of ['listen','pick','spell','order'])for(let k=0;k<(plan[t]||0);k++){const x=ws[i++%ws.length];q.push(t==='order'?mkOrder(x):mkWord(t,x));}
+  cs.slice(0,plan.cloze||0).forEach(c=>q.push(mkCloze(c)));
+  return q.slice(0,total);
+}
+const NAME={listen:'👂 聽一聽，選出答案',pick:'👀 看圖和中文，選英文',spell:'🔤 把字母排成單字',cloze:'✏️ 選字填空',order:'🧩 把字排成句子'};
+const spellBlank=x=>x.en===x.sp?'':x.en.replace(new RegExp('\\b'+x.sp+'\\b'),'____');
+const answerOf=q=>q.type==='cloze'?q.x.t.replace('___',q.x.a):q.type==='order'?q.x.s:q.x.en;
+const zhOf=q=>q.type==='order'?q.x.sz:q.x.zh;
+
+/* 進行一輪題目。exam=true：不提示對錯，最後才公布 */
+function run(host,qs,{exam=false,title='',onEnd,onExit}){
+  let i=0,right=0,first=qs.length;const wrong=[],queue=qs.slice();const retried=new Set();
+  const step=()=>{
+    if(i>=queue.length)return end();
+    const q=queue[i];stopRec();
+    host.innerHTML='';
+    const c=el(`<div class="card q"><div style="display:flex;justify-content:space-between;align-items:center"><b>${title}</b><span>${i<first?`第 ${i+1} / ${first} 題`:'🔁 錯題再練一次'}</span></div><div class="bar"><i style="width:${Math.min(100,i/first*100)}%"></i></div><p class="hint">${NAME[q.type]}</p><div class="body"></div><div class="after"></div><div style="text-align:left"><button class="btn quit">✕ 離開</button></div></div>`);
+    host.append(c);c.querySelector('.quit').onclick=()=>{speechSynthesis&&speechSynthesis.cancel();onExit();};
+    let done=false;
+    const judge=(ok,show)=>{
+      if(done)return;done=true;
+      const again=retried.has(q);
+      if(!again){if(ok)right++;else wrong.push(q);}
+      mark(q.x.key,ok,q.type);
+      if(exam){i++;setTimeout(step,250);return;}
+      show&&show();
+      if(!ok&&!again){retried.add(q);queue.push(q);}
+      const a=answerOf(q),f=el(`<div><div class="fb ${ok?'ok':'no'}"><b>${ok?'🎉 答對了！':'💪 正確答案：'}</b><br><span style="font-size:23px;font-weight:700">${enSpan(a)}</span>　${zhOf(q)}${q.type==='cloze'?`<br>💡 ${q.x.note}`:''}</div><button class="btn listen">🔊 再聽一次</button><button class="btn pri nx">下一題 ➡️</button></div>`);
+      f.querySelector('.listen').onclick=()=>speak(a);f.querySelector('.nx').onclick=()=>{i++;step();};
+      const af=c.querySelector('.after');af.append(f);speak(a);f.scrollIntoView({block:'nearest',behavior:'smooth'});
+    };
+    draw(q,c.querySelector('.body'),judge,exam);
+  };
+  const end=()=>{const pc=Math.round(right/first*100);onEnd({pc,right,total:first,wrong});};
+  step();
+}
+function draw(q,b,judge,exam){
+  const x=q.x;
+  const choose=(html,opts,isRight,label)=>{
+    b.innerHTML=html+'<div class="opts"></div>';const o=b.querySelector('.opts');
+    opts.forEach(v=>{const bt=document.createElement('button');bt.innerHTML=label(v);bt._r=isRight(v);bt.onclick=()=>judge(bt._r,()=>{[...o.children].forEach(z=>{if(z._r)z.classList.add('right');z.disabled=true;});if(!bt._r)bt.classList.add('wrong');});o.append(bt);});
+  };
+  if(q.type==='listen'){choose('<button class="btn listen" style="font-size:24px">🔊 再聽一次</button>',q.opts,v=>v===x,v=>pic(v.pic)+`<span>${v.zh}</span>`);b.querySelector('.listen').onclick=()=>speak(x.en);speak(x.en);}
+  else if(q.type==='pick')choose(`${pic(x.pic)}<div class="big">${x.zh}</div>`,q.opts,v=>v===x,v=>v.en);
+  else if(q.type==='cloze')choose(`<div class="big">${x.t.replace('___','<u>　　　</u>')}</div><p class="hint" style="font-size:20px">${x.zh}</p>`,q.opts,v=>v===x.a,v=>v);
+  else{
+    const isS=q.type==='spell',target=isS?x.sp.split(''):x.s.split(' '),glue=isS?'':' ';
+    let t;let n=0;do{t=shuf(target);}while(t.join(glue)===target.join(glue)&&++n<20);
+    b.innerHTML=(isS?`${pic(x.pic)}<div class="big">${x.zh}</div>${spellBlank(x)?`<div class="big">${spellBlank(x)}</div>`:''}`:`<div class="big">${x.sz}</div>`)+`<div class="tiles ans"></div><div class="tiles src"></div><button class="btn pri ck" disabled>✅ 完成</button>`;
+    const A=b.querySelector('.ans'),R=b.querySelector('.src'),ck=b.querySelector('.ck');
+    t.forEach(w=>{const bt=document.createElement('button');bt.textContent=w;bt.onclick=()=>{(bt.parentNode===R?A:R).append(bt);ck.disabled=R.children.length>0;};R.append(bt);});
+    ck.onclick=()=>judge([...A.children].map(z=>z.textContent).join(glue)===target.join(glue),()=>{b.querySelectorAll('button').forEach(z=>z.disabled=true);});
+  }
+}
+function result(host,r,{title,exam,again,back}){
+  host.innerHTML='';
+  const c=el(`<div class="card"><h2 style="text-align:center">${title}</h2><div class="score">${exam?r.pc+' 分':r.right+' / '+r.total}</div><p style="text-align:center;font-size:30px;margin:0">${stars(r.pc)}</p><p style="text-align:center">${exam?`答對 ${r.right} 題，共 ${r.total} 題`:'第一次就答對的題數'}</p><div class="wr"></div><button class="btn pri ag">🔄 再來一次</button><button class="btn bk">回上一頁</button></div>`);
+  if(r.wrong.length){const w=c.querySelector('.wr');w.innerHTML=`<h2>要再練習的</h2><table>${r.wrong.map(q=>`<tr><td><button class="btn listen" style="margin:0" aria-label="聽發音">🔊</button></td><td style="font-size:20px">${enSpan(answerOf(q))}<br><span class="hint">${zhOf(q)}${q.type==='cloze'?'<br>💡 '+q.x.note:''}</span></td></tr>`).join('')}</table><p class="hint">這些題目已放進「複習」的錯題本。</p>`;
+    w.querySelectorAll('.listen').forEach((b,i)=>b.onclick=()=>speak(answerOf(r.wrong[i])));}
+  c.querySelector('.ag').onclick=again;c.querySelector('.bk').onclick=back;host.append(c);scrollTo(0,0);
+}
+function play(make,opt){ /* opt: title, exam, rec:[kind,id], back */
+  const go=()=>{const qs=make();if(!qs.length)return opt.back();scrollTo(0,0);run(main,qs,{exam:opt.exam,title:opt.title,onExit:opt.back,onEnd:r=>{if(opt.rec)setRec(opt.rec[0],opt.rec[1],r.pc);result(main,r,{title:opt.title,exam:opt.exam,again:go,back:opt.back});}});};go();
+}
+
+/* ===== 畫面 ===== */
+let cur=0,tab='cards',sec='lessons';
+const EXAM={listen:5,pick:4,spell:4,cloze:4,order:3};
+function tabs(list,on,cb){const n=$('tabs');n.innerHTML='';list.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.className=k===on?'on':'';b.onclick=()=>cb(k);n.append(b);});}
+function show(){
+  stopRec();if('speechSynthesis' in window)speechSynthesis.cancel();main.innerHTML='';
+  $('allBtn').classList.toggle('hidden',!cur);$('homeLink').classList.toggle('hidden',!!cur);
+  try{history.replaceState(null,'',location.pathname+location.search+(cur?'#L'+cur:''))}catch(_){}
+  if(!cur){$('title').textContent='📗 二年級 每課單字與句型';tabs([['lessons','📖 選課'],['review','🔁 複習'],['bigexam','📝 總考題'],['rec','⭐ 紀錄']],sec,k=>{sec=k;show();});({lessons:vLessons,review:vReview,bigexam:vBig,rec:vRec})[sec]();return;}
+  const l=L[cur-1];$('title').textContent=`${l.e} Lesson ${l.n}　${l.t}`;
+  tabs([['cards','① 認識單字'],['words','② 單字練習'],['pat','③ 句型練習'],['exam','④ 考題']],tab,k=>{tab=k;show();});
+  ({cards:vCards,words:vWords,pat:vPat,exam:vExam})[tab](l);
+}
+function vLessons(){
+  const g=el('<div class="grid"></div>');
+  L.forEach(l=>{const r=DB.exam['L'+l.n];const b=el(`<button class="les"><span class="e">${l.e}</span><span><b>Lesson ${l.n}</b>${l.t}<br><span>${l.w.length} 個字　${r?'考題最佳 '+r.best+' 分':'還沒考'}</span></span></button>`);b.onclick=()=>{cur=l.n;tab='cards';show();scrollTo(0,0);};g.append(b);});
+  main.append(g);
+}
+function vCards(l){
+  const c=el(`<div><div class="card"><button class="btn listen all">🔊 全部唸一遍</button><button class="btn hz">🙈 藏起中文</button><p class="hint">按 🔊 聽單字和句子，再按 🎤 跟著唸句子。點任何一個英文字也會唸。</p></div><div class="grid"></div></div>`);
+  c.querySelector('.all').onclick=()=>{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();l.w.forEach(w=>{const u=new SpeechSynthesisUtterance(w.en);u.lang='en-US';u.rate=+sp.value;if(voice)u.voice=voice;speechSynthesis.speak(u);});};
+  const g=c.querySelector('.grid');g.style.gridTemplateColumns='repeat(auto-fill,minmax(250px,1fr))';
+  c.querySelector('.hz').onclick=e=>{e.target.textContent=g.classList.toggle('hidezh')?'👀 顯示中文':'🙈 藏起中文';};
+  l.w.forEach(w=>{const k=el(`<div class="wc">${pic(w.pic)}<div style="font-size:26px;font-weight:700">${enSpan(w.en)}</div><div class="zh">${w.zh}</div><button class="btn listen">🔊 單字</button><div class="st">${enSpan(w.s)}<div class="zh">${w.sz}</div><button class="btn listen">🔊 句子</button><button class="btn rec">🎤 跟著唸</button><div class="res"></div></div></div>`);
+    const [a,b,r]=k.querySelectorAll('button');a.onclick=()=>speak(w.en);b.onclick=()=>speak(w.s);r.onclick=()=>listenTo(w.s,r,k.querySelector('.st'));g.append(k);});
+  main.append(c);
+}
+const menu=(items)=>{const g=el('<div class="grid"></div>');items.forEach(([e,t,d,f])=>{const b=el(`<button class="les"><span class="e">${e}</span><span><b>${t}</b><span>${d}</span></span></button>`);b.onclick=f;g.append(b);});return g;};
+const cnt=l=>Math.min(l.w.length,11);
+function vWords(l){
+  const go=(type,t)=>()=>play(()=>build([l],{[type]:cnt(l)}),{title:t,rec:['prac',`L${l.n} ${t}`],back:show});
+  main.append(menu([['👂','聽音選字','聽發音，選圖和中文',go('listen','聽音選字')],['👀','看圖選字','看圖和中文，選英文',go('pick','看圖選字')],['🔤','拼字','把字母排成單字',go('spell','拼字')]]));
+  main.append(el('<p class="hint" style="margin-top:14px">答錯的題目，最後會再出現一次。</p>'));
+}
+function vPat(l){
+  const box=el('<div></div>');
+  l.p.forEach((p,n)=>{let k=0;
+    const c=el(`<div class="card"><b>句型 ${n+1}</b><div class="pt"></div><div class="zz" style="font-size:19px"></div><p class="hint">💡 ${p.note}</p><div class="chips"></div><button class="btn listen">🔊 聽句子</button><button class="btn rec">🎤 我來唸</button><div class="res"></div></div>`);
+    const sent=()=>p.t.replace('_',p.subs[k][0]);
+    const upd=()=>{const [a,z]=p.t.split('_');const mk=s=>s.trim()?s.trim().split(' ').map(w=>`<span class="w">${w}</span>`).join(' '):'';
+      const s=p.subs[k][0].split(' ').map((w,i,r)=>`<span class="w"><u>${w}</u>${i===r.length-1&&/^[.?,]/.test(z)?z.match(/^[.?,]/)[0]:''}</span>`).join(' ');
+      c.querySelector('.pt').innerHTML=`<span class="en">${mk(a)} ${s} ${mk(z.replace(/^[.?,]/,''))}</span>`;
+      c.querySelector('.zz').textContent=p.zh.replace('＿',p.subs[k][1]);c.querySelector('.res').innerHTML='';
+      [...c.querySelector('.chips').children].forEach((b,i)=>b.classList.toggle('on',i===k));};
+    p.subs.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[0];b.onclick=()=>{stopRec();const r=c.querySelector('.rec');r.classList.remove('live');r.textContent='🎤 我來唸';k=i;upd();speak(sent());};c.querySelector('.chips').append(b);});
+    c.querySelector('.listen').onclick=()=>speak(sent());const r=c.querySelector('.rec');r.onclick=()=>listenTo(sent(),r,c);upd();box.append(c);});
+  main.append(box,menu([['✏️','選字填空','8 題，練習句型規則',()=>play(()=>build([l],{cloze:8}),{title:'選字填空',rec:['prac',`L${l.n} 選字填空`],back:show})],['🧩','重組句子','8 題，把字排成句子',()=>play(()=>build([l],{order:8}),{title:'重組句子',rec:['prac',`L${l.n} 重組句子`],back:show})]]));
+}
+function vExam(l){
+  const r=DB.exam['L'+l.n];
+  const c=el(`<div class="card"><h2>Lesson ${l.n} 考題</h2><p>共 20 題，每題 5 分，題目每次都不一樣。</p><p class="hint">聽力 5 題、選單字 4 題、拼字 4 題、選字填空 4 題、重組句子 3 題。考試中不會告訴你對錯，考完才看成績。</p>${r?`<p>最佳 <b>${r.best} 分</b>，上次 ${r.last} 分，考過 ${r.n} 次</p>`:''}<button class="btn pri">📝 開始考試</button></div>`);
+  c.querySelector('.btn').onclick=()=>play(()=>build([l],EXAM),{title:`Lesson ${l.n} 考題`,exam:true,rec:['exam','L'+l.n],back:show});main.append(c);
+}
+let chosen=new Set(get('kidEng_g2_range',L.map(l=>l.n)));
+function range(){
+  const c=el('<div><p><b>選要複習的課</b>（可以選很多課）</p><div class="chips"></div><button class="btn al">全選</button><button class="btn no">全部取消</button></div>');
+  const h=c.querySelector('.chips');const draw=()=>{put('kidEng_g2_range',[...chosen]);[...h.children].forEach((b,i)=>b.classList.toggle('on',chosen.has(i+1)));document.querySelectorAll('.need').forEach(b=>b.disabled=!chosen.size);};
+  L.forEach(l=>{const b=document.createElement('button');b.textContent=`L${l.n} ${l.t}`;b.onclick=()=>{chosen.has(l.n)?chosen.delete(l.n):chosen.add(l.n);draw();};h.append(b);});
+  c.querySelector('.al').onclick=()=>{L.forEach(l=>chosen.add(l.n));draw();};c.querySelector('.no').onclick=()=>{chosen.clear();draw();};setTimeout(draw);return c;
+}
+const picked=()=>L.filter(l=>chosen.has(l.n));
+function vReview(){
+  const weak=Object.keys(DB.weak).filter(find);
+  const a=el(`<div class="card"><h2>📕 錯題本</h2><p>${weak.length?`有 <b>${weak.length}</b> 題要再練習。同一題答對兩次就會移出。`:'目前沒有錯題，很棒！'}</p><button class="btn pri" ${weak.length?'':'disabled'}>練習錯題</button></div>`);
+  a.querySelector('.btn').onclick=()=>play(()=>shuf(Object.keys(DB.weak)).map(fromKey).filter(Boolean).slice(0,15),{title:'錯題練習',back:show});
+  const b=el('<div class="card"><h2>🔁 混合複習</h2><div class="go"></div></div>');b.querySelector('.go').before(range());
+  const g=(t,p)=>{const x=el(`<button class="btn pri need">${t}</button>`);x.onclick=()=>play(()=>shuf(build(picked(),p)),{title:t,rec:['prac',t],back:show});b.querySelector('.go').append(x);};
+  g('複習單字 15 題',{listen:5,pick:5,spell:5});g('複習句型 12 題',{cloze:7,order:5});
+  main.append(a,b);
+}
+function vBig(){
+  const r=DB.exam.big;const c=el(`<div class="card"><h2>📝 總考題</h2><p>從選的課裡出 20 題，每題 5 分，考完才看成績。</p><div class="go">${r?`<p>最佳 <b>${r.best} 分</b>，上次 ${r.last} 分</p>`:''}<button class="btn pri need">開始考試</button></div></div>`);
+  c.querySelector('.go').before(range());c.querySelector('.need').onclick=()=>play(()=>build(picked(),EXAM),{title:'總考題',exam:true,rec:['exam','big'],back:show});main.append(c);
+}
+function vRec(){
+  const t=(o,f)=>Object.keys(o).length?`<table><tr><th>項目</th><th>次數</th><th>最佳</th><th>上次</th><th>時間</th></tr>${Object.keys(o).map(k=>`<tr><td>${f(k)}</td><td>${o[k].n}</td><td>${stars(o[k].best)} ${o[k].best}</td><td>${o[k].last}</td><td>${o[k].at}</td></tr>`).join('')}</table>`:'<p class="hint">還沒有紀錄。</p>';
+  main.append(el(`<div class="card"><h2>考試成績</h2>${t(DB.exam,k=>k==='big'?'總考題':k.replace('L','Lesson '))}</div>`),el(`<div class="card"><h2>練習（第一次就答對的百分比）</h2>${t(DB.prac,k=>k)}<p class="hint">紀錄只存在這台 iPad 的瀏覽器裡。</p></div>`));
+}
+$('allBtn').onclick=()=>{cur=0;sec='lessons';show();};
+$('homeLink').onclick=e=>{if(/github\.io$/.test(location.hostname)){e.preventDefault();location.href='../index.html?v='+Date.now();}};
+if(location.protocol==='file:')$('homeLink').style.display='none';
+const doReload=()=>{if(/github\.io$/.test(location.hostname))location.replace(location.pathname+'?v='+Date.now()+location.hash);else location.reload();};
+$('reloadBtn').onclick=doReload;
+{const m=location.hash.match(/^#L(\d+)$/);if(m&&L[m[1]-1])cur=+m[1];}
+show();
+</script>
+</body>
+</html>
