@@ -510,7 +510,7 @@ function build(ls,plan){
   cs.slice(0,plan.cloze||0).forEach(c=>q.push(mkCloze(c)));
   return q.slice(0,total);
 }
-const NAME={listen:'👂 聽一聽，選出答案',pick:'👀 看圖和中文，選英文',spell:'🔤 把字母排成單字',cloze:'✏️ 選字填空',order:'🧩 把字排成句子'};
+const NAME={listen:'👂 聽一聽，選出答案',pick:'👀 看圖和中文，選英文',spell:'🔤 選字母拼出單字（有些字母用不到）',cloze:'✏️ 選字填空',order:'🧩 把字排成句子'};
 const spellBlank=x=>x.en===x.sp?'':x.en.replace(new RegExp('\\b'+x.sp+'\\b'),'____');
 const answerOf=q=>q.type==='cloze'?q.x.t.replace('___',q.x.a):q.type==='order'?q.x.s:q.x.en;
 const zhOf=q=>q.type==='order'?q.x.sz:q.x.zh;
@@ -542,6 +542,13 @@ function run(host,qs,{exam=false,title='',onEnd,onExit}){
   const end=()=>{const pc=Math.round(right/first*100);onEnd({pc,right,total:first,wrong});};
   step();
 }
+/* 拼字的混淆字母：先挑容易搞混的，再用其他字母補足；都不在單字裡 */
+const MIX={a:'eu',b:'dp',c:'ks',d:'bt',e:'ai',f:'vt',g:'jq',h:'n',i:'ey',j:'g',k:'c',l:'ri',m:'nw',n:'mh',o:'ua',p:'bq',q:'pg',r:'l',s:'cz',t:'df',u:'ov',v:'fw',w:'vm',x:'s',y:'i',z:'s'};
+function decoys(word){
+  const out=[...new Set([...word].flatMap(c=>[...(MIX[c]||'')]))].filter(c=>!word.includes(c));
+  const rest=shuf([...'abcdefghijklmnoprstuvwy'].filter(c=>!word.includes(c)&&!out.includes(c)));
+  return [...shuf(out),...rest].slice(0,word.length<=4?4:5);
+}
 function draw(q,b,judge,exam){
   const x=q.x;
   const choose=(html,opts,isRight,label)=>{
@@ -553,10 +560,10 @@ function draw(q,b,judge,exam){
   else if(q.type==='cloze')choose(`<div class="big">${x.t.replace('___','<u>　　　</u>')}</div><p class="hint" style="font-size:20px">${x.zh}</p>`,q.opts,v=>v===x.a,v=>v);
   else{
     const isS=q.type==='spell',target=isS?x.sp.split(''):x.s.split(' '),glue=isS?'':' ';
-    let t;let n=0;do{t=shuf(target);}while(t.join(glue)===target.join(glue)&&++n<20);
+    const pool=isS?[...target,...decoys(x.sp)]:target;let t;let n=0;do{t=shuf(pool);}while(t.join(glue)===target.join(glue)&&++n<20);
     b.innerHTML=(isS?`${pic(x.pic)}<div class="big">${x.zh}</div>${spellBlank(x)?`<div class="big">${spellBlank(x)}</div>`:''}`:`<div class="big">${x.sz}</div>`)+`<div class="tiles ans"></div><div class="tiles src"></div><button class="btn pri ck" disabled>✅ 完成</button>`;
     const A=b.querySelector('.ans'),R=b.querySelector('.src'),ck=b.querySelector('.ck');
-    t.forEach(w=>{const bt=document.createElement('button');bt.textContent=w;bt.onclick=()=>{(bt.parentNode===R?A:R).append(bt);ck.disabled=R.children.length>0;};R.append(bt);});
+    t.forEach(w=>{const bt=document.createElement('button');bt.textContent=w;bt.onclick=()=>{(bt.parentNode===R?A:R).append(bt);ck.disabled=isS?!A.children.length:R.children.length>0;};R.append(bt);});
     ck.onclick=()=>judge([...A.children].map(z=>z.textContent).join(glue)===target.join(glue),()=>{b.querySelectorAll('button').forEach(z=>z.disabled=true);});
   }
 }
@@ -602,7 +609,7 @@ const menu=(items)=>{const g=el('<div class="grid"></div>');items.forEach(([e,t,
 const cnt=l=>Math.min(l.w.length,11);
 function vWords(l){
   const go=(type,t)=>()=>play(()=>build([l],{[type]:cnt(l)}),{title:t,rec:['prac',`L${l.n} ${t}`],back:show});
-  main.append(menu([['👂','聽音選字','聽發音，選圖和中文',go('listen','聽音選字')],['👀','看圖選字','看圖和中文，選英文',go('pick','看圖選字')],['🔤','拼字','把字母排成單字',go('spell','拼字')]]));
+  main.append(menu([['👂','聽音選字','聽發音，選圖和中文',go('listen','聽音選字')],['👀','看圖選字','看圖和中文，選英文',go('pick','看圖選字')],['🔤','拼字','選字母拼單字，有些用不到',go('spell','拼字')]]));
   main.append(el('<p class="hint" style="margin-top:14px">答錯的題目，最後會再出現一次。</p>'));
 }
 function vPat(l){
